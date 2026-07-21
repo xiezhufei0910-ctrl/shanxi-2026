@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026山西行 · 24人团攻略手册</title>
+<style>
+  :root{
+    --ink:#2C2620; --ink-soft:#5C544A; --ink-light:#8A8175;
+    --paper:#F5EFE0; --paper-warm:#EFE6D2; --card:#FFFFFF;
+    --vermilion:#8B2A2A; --vermilion-deep:#6B1F1F; --vermilion-soft:#B85454;
+    --gold:#B8923E; --gold-soft:#D4B368;
+    --jade:#3D6B5A; --jade-soft:#6B9582;
+    --line:#D9CDB4; --line-soft:#E8DDC5;
+    --shadow:0 4px 18px rgba(70,50,30,.10);
+    --shadow-hover:0 8px 28px rgba(70,50,30,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.75;
+    font-size:16px;
+  }
+  /* 装饰性纹理背景 */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(circle at 15% 12%,rgba(184,146,62,.06),transparent 40%),
+      radial-gradient(circle at 88% 88%,rgba(139,42,42,.05),transparent 40%);
+  }
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  /* ============ 封面 ============ */
+  .hero{
+    background:linear-gradient(160deg,#3a1d1d 0%,#5c2424 45%,#7a2e2e 100%);
+    color:#F5EFE0;padding:64px 0 56px;position:relative;overflow:hidden;
+    border-bottom:6px solid var(--gold);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.10;
+    background-image:
+      repeating-linear-gradient(45deg,transparent 0 28px,rgba(212,179,104,.4) 28px 30px),
+      repeating-linear-gradient(-45deg,transparent 0 28px,rgba(212,179,104,.4) 28px 30px);
+  }
+  .hero-inner{position:relative;text-align:center}
+  .hero .seal{
+    display:inline-block;border:2px solid var(--gold-soft);color:var(--gold-soft);
+    padding:4px 14px;font-size:13px;letter-spacing:4px;border-radius:2px;margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:"STSong","SimSun",serif;font-size:48px;font-weight:700;letter-spacing:6px;
+    margin-bottom:12px;text-shadow:0 2px 12px rgba(0,0,0,.4);
+  }
+  .hero .subtitle{
+    font-size:17px;color:#E8D9B0;letter-spacing:2px;margin-bottom:28px;
+  }
+  .hero .meta{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;font-size:14px;color:#D4C499}
+  .hero .meta b{color:#F5EFE0;font-weight:600;font-size:16px;display:block;margin-top:2px}
+  .hero .meta .item{text-align:center}
+
+  /* ============ 导航条 ============ */
+  nav{
+    position:sticky;top:0;z-index:100;background:rgba(245,239,224,.96);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    box-shadow:0 2px 8px rgba(70,50,30,.06);
+  }
+  nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 24px}
+  nav a{
+    color:var(--ink-soft);text-decoration:none;font-size:14px;
+    padding:8px 14px;border-radius:6px;white-space:nowrap;transition:.2s;
+  }
+  nav a:hover{background:var(--vermilion);color:#fff}
+  nav .print-btn{
+    margin-left:auto;background:var(--vermilion);color:#fff;cursor:pointer;border:none;
+    font-family:inherit;font-size:14px;padding:8px 18px;border-radius:6px;
+  }
+  nav .print-btn:hover{background:var(--vermilion-deep)}
+
+  /* ============ 抢票红警 ============ */
+  .alert-band{
+    background:linear-gradient(90deg,#fff3f3 0%,#ffe8e8 100%);
+    border-left:6px solid var(--vermilion);
+    border-right:6px solid var(--vermilion);
+    padding:28px 0;
+  }
+  .alert-band h2{
+    color:var(--vermilion-deep);font-size:22px;text-align:center;margin-bottom:4px;
+    font-family:"STSong","SimSun",serif;letter-spacing:2px;
+  }
+  .alert-band .sub{text-align:center;color:var(--ink-soft);font-size:14px;margin-bottom:20px}
+  .alert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .alert-card{
+    background:#fff;border:1px solid #f0d0d0;border-radius:10px;padding:18px 20px;
+    box-shadow:0 2px 10px rgba(139,42,42,.08);position:relative;
+  }
+  .alert-card.urgent{border-color:var(--vermilion);background:linear-gradient(180deg,#fff 0%,#fff8f8 100%)}
+  .alert-card .tag{
+    display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:3px;
+    color:#fff;margin-bottom:8px;letter-spacing:1px;
+  }
+  .alert-card .tag.now{background:var(--vermilion);animation:pulse 1.8s infinite}
+  .alert-card .tag.soon{background:var(--gold)}
+  .alert-card .tag.done{background:var(--jade)}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+  .alert-card h4{font-size:16px;color:var(--ink);margin-bottom:8px}
+  .alert-card .date{color:var(--vermilion);font-weight:700;font-size:15px;margin:6px 0}
+  .alert-card ol{margin:8px 0 0 18px;font-size:14px;color:var(--ink-soft)}
+  .alert-card ol li{margin:4px 0}
+  .alert-card .tip{margin-top:10px;padding:8px 12px;background:#fff8e8;border-radius:5px;font-size:13px;color:#7a5a10;border-left:3px solid var(--gold)}
+
+  /* ============ 通用区块 ============ */
+  section{padding:56px 0}
+  .sec-title{
+    text-align:center;margin-bottom:36px;
+  }
+  .sec-title .deco{
+    display:inline-block;color:var(--gold);font-size:18px;letter-spacing:8px;margin-bottom:8px;
+  }
+  .sec-title h2{
+    font-family:"STSong","SimSun",serif;font-size:32px;color:var(--ink);
+    letter-spacing:4px;font-weight:700;
+  }
+  .sec-title .line{
+    width:60px;height:3px;background:var(--vermilion);margin:14px auto 0;border-radius:2px;
+  }
+
+  /* ============ 行程总览 ============ */
+  .overview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .day-card{
+    background:var(--card);border-radius:10px;padding:16px;border-top:4px solid var(--vermilion);
+    box-shadow:var(--shadow);cursor:pointer;transition:.25s;text-decoration:none;color:inherit;
+    display:block;
+  }
+  .day-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+  .day-card .day-tag{
+    display:inline-block;background:var(--vermilion);color:#fff;
+    font-size:12px;font-weight:700;padding:2px 10px;border-radius:3px;
+  }
+  .day-card .date{font-size:12px;color:var(--ink-light);margin-top:4px}
+  .day-card h4{font-size:15px;margin:8px 0 6px;color:var(--ink);font-weight:600}
+  .day-card .place{font-size:13px;color:var(--vermilion-soft);margin-bottom:6px}
+  .day-card .hotel{font-size:12px;color:var(--ink-soft);padding-top:6px;border-top:1px dashed var(--line-soft)}
+  .day-card .drive{font-size:11px;color:var(--gold);margin-top:4px}
+
+  /* ============ 每日行程 Tab ============ */
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+  .tab-btn{
+    background:var(--paper-warm);border:1px solid var(--line);color:var(--ink-soft);
+    padding:8px 16px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:14px;
+    transition:.2s;
+  }
+  .tab-btn:hover{background:var(--gold-soft);color:#fff}
+  .tab-btn.active{background:var(--vermilion);color:#fff;border-color:var(--vermilion);font-weight:600}
+  .day-panel{
+    background:var(--card);border-radius:14px;padding:28px 32px;box-shadow:var(--shadow);
+    display:none;
+  }
+  .day-panel.active{display:block;animation:fadeIn .4s}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .day-panel .head{
+    display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;
+    padding-bottom:18px;border-bottom:2px solid var(--line);margin-bottom:20px;
+  }
+  .day-panel .head h3{
+    font-family:"STSong","SimSun",serif;font-size:24px;color:var(--ink);
+  }
+  .day-panel .head .meta-info{font-size:13px;color:var(--ink-light);text-align:right}
+  .day-panel .head .meta-info b{color:var(--vermilion)}
+  .schedule{list-style:none}
+  .schedule li{
+    display:flex;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line-soft);
+  }
+  .schedule li:last-child{border-bottom:none}
+  .schedule .time{
+    flex:0 0 90px;font-weight:700;color:var(--vermilion);font-size:14px;
+    font-family:"STSong",serif;
+  }
+  .schedule .content{flex:1}
+  .schedule .content .act{font-weight:600;color:var(--ink);margin-bottom:2px}
+  .schedule .content .desc{font-size:14px;color:var(--ink-soft)}
+  .schedule .content .poi{
+    display:inline-block;background:var(--paper-warm);color:var(--vermilion-deep);
+    font-size:12px;padding:2px 8px;border-radius:3px;margin-right:6px;margin-top:4px;
+  }
+  .day-tips{
+    margin-top:18px;background:#fff8e8;border-left:4px solid var(--gold);
+    padding:12px 16px;border-radius:5px;font-size:14px;color:#5c4515;
+  }
+  .day-tips b{color:var(--vermilion)}
+  .day-knowledge{
+    margin-top:16px;background:linear-gradient(135deg,#f0ebe0 0%,#e8dfc8 100%);
+    border-radius:8px;padding:14px 18px;border-left:4px solid var(--jade);
+  }
+  .day-knowledge .k-title{
+    font-size:12px;color:var(--jade);font-weight:700;letter-spacing:2px;margin-bottom:6px;
+  }
+  .day-knowledge p{font-size:14px;color:var(--ink-soft);line-height:1.7}
+
+  /* ============ 景点百问 ============ */
+  .qa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(540px,1fr));gap:24px}
+  .qa-block{
+    background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid var(--line-soft);
+  }
+  .qa-block .qa-head{
+    background:linear-gradient(135deg,var(--vermilion-deep) 0%,var(--vermilion) 100%);
+    color:#fff;padding:18px 24px;
+  }
+  .qa-block .qa-head h3{
+    font-family:"STSong","SimSun",serif;font-size:20px;letter-spacing:2px;
+  }
+  .qa-block .qa-head .en{font-size:12px;color:#E8D9B0;margin-top:2px}
+  .qa-block .qa-body{padding:8px 0}
+  details{
+    border-bottom:1px solid var(--line-soft);padding:14px 24px;cursor:pointer;
+  }
+  details:last-child{border-bottom:none}
+  details summary{
+    font-weight:600;color:var(--ink);font-size:15px;list-style:none;
+    display:flex;align-items:flex-start;gap:8px;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{
+    content:"问";flex:0 0 24px;height:24px;background:var(--vermilion);color:#fff;
+    border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;
+    font-weight:700;
+  }
+  details[open] summary::before{background:var(--jade);content:"答"}
+  details .answer{
+    margin:10px 0 0 32px;padding:12px 16px;background:var(--paper-warm);border-radius:6px;
+    font-size:14px;color:var(--ink-soft);line-height:1.8;border-left:3px solid var(--gold-soft);
+  }
+  details .answer b{color:var(--vermilion)}
+
+  /* 景点问答：选一个景点进入 */
+  .qa-picker-title{text-align:center;color:var(--ink-soft);font-size:14px;margin-bottom:16px}
+  .qa-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:24px}
+  .qa-tab{
+    background:var(--card);border:1.5px solid var(--line);color:var(--ink-soft);
+    font-family:inherit;font-size:14.5px;padding:10px 18px;border-radius:10px;cursor:pointer;transition:.2s;
+    box-shadow:var(--shadow);display:flex;align-items:center;gap:7px;
+  }
+  .qa-tab:hover{border-color:var(--vermilion-soft);color:var(--vermilion-deep);transform:translateY(-2px)}
+  .qa-tab.active{background:linear-gradient(135deg,var(--vermilion-deep) 0%,var(--vermilion) 100%);color:#fff;border-color:var(--vermilion);font-weight:600}
+  .qa-tab .qa-tab-ico{font-size:17px}
+  .qa-stack .qa-block{display:none;max-width:820px;margin:0 auto}
+  .qa-stack .qa-block.active{display:block;animation:fadeIn .35s}
+
+  /* ============ 装备清单 ============ */
+  .checklist-intro{
+    text-align:center;color:var(--ink-soft);font-size:14px;margin-bottom:24px;
+  }
+  .checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .cl-card{
+    background:var(--card);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);
+    border-top:3px solid var(--jade);
+  }
+  .cl-card h4{
+    font-size:16px;color:var(--ink);margin-bottom:12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .cl-card h4 .icon{font-size:20px}
+  .cl-card label{
+    display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;color:var(--ink-soft);
+    cursor:pointer;border-bottom:1px dashed var(--line-soft);
+  }
+  .cl-card label:last-child{border-bottom:none}
+  .cl-card input[type=checkbox]{
+    width:18px;height:18px;accent-color:var(--jade);cursor:pointer;
+  }
+  .cl-card label.done{color:var(--ink-light);text-decoration:line-through}
+  .cl-card label.done .cl-del{text-decoration:none}
+  .cl-del{
+    margin-left:auto;flex:0 0 auto;border:none;background:none;color:var(--ink-light);
+    font-size:18px;line-height:1;cursor:pointer;padding:0 4px;opacity:.4;transition:.15s;
+  }
+  .cl-del:hover{color:var(--vermilion);opacity:1;transform:scale(1.15)}
+  .cl-custom>span:first-of-type::after{content:"自定义";font-size:10px;color:#fff;background:var(--jade-soft);
+    border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+  .cl-add{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-soft)}
+  .cl-add input{
+    flex:1;min-width:0;border:1.5px dashed var(--line);border-radius:8px;padding:6px 10px;
+    font-family:inherit;font-size:13px;color:var(--ink);background:#fff;outline:none;transition:.2s;
+  }
+  .cl-add input:focus{border-color:var(--jade);border-style:solid;background:#fbfdfb}
+  .cl-add button{
+    flex:0 0 auto;border:none;background:var(--jade);color:#fff;font-size:18px;font-weight:700;
+    width:36px;border-radius:8px;cursor:pointer;transition:.2s;
+  }
+  .cl-add button:hover{background:#345c4d}
+
+  /* ============ 美食地图 ============ */
+  .food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .food-card{
+    background:var(--card);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid var(--line-soft);
+  }
+  .food-card .city{
+    background:linear-gradient(135deg,var(--gold) 0%,var(--gold-soft) 100%);
+    color:#fff;padding:10px 18px;font-weight:700;letter-spacing:2px;font-size:15px;
+  }
+  .food-card .city .pin{font-size:12px;font-weight:400;opacity:.9;margin-left:6px}
+  .food-card ul{padding:12px 18px 16px;list-style:none}
+  .food-card li{
+    padding:8px 0;border-bottom:1px dashed var(--line-soft);font-size:14px;
+  }
+  .food-card li:last-child{border-bottom:none}
+  .food-card li .name{font-weight:600;color:var(--ink)}
+  .food-card li .note{display:block;font-size:12px;color:var(--ink-light);margin-top:2px}
+
+  /* ============ 联系须知 ============ */
+  .notice-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .notice-card{
+    background:var(--card);border-radius:10px;padding:24px 28px;box-shadow:var(--shadow);
+    border-left:4px solid var(--vermilion);
+  }
+  .notice-card h3{
+    font-family:"STSong","SimSun",serif;font-size:20px;margin-bottom:14px;color:var(--ink);
+  }
+  .notice-card ul{margin-left:18px}
+  .notice-card li{font-size:14px;color:var(--ink-soft);margin:8px 0;line-height:1.7}
+  .notice-card li b{color:var(--vermilion)}
+  .notice-card .tip-box{
+    margin-top:14px;background:#fff8e8;padding:10px 14px;border-radius:5px;
+    font-size:13px;color:#7a5a10;border-left:3px solid var(--gold);
+  }
+  .contact-table{width:100%;border-collapse:collapse;margin-top:8px}
+  .contact-table th,.contact-table td{
+    border:1px solid var(--line);padding:8px 12px;font-size:14px;text-align:left;
+  }
+  .contact-table th{background:var(--paper-warm);color:var(--ink);font-weight:600}
+  .contact-table td{color:var(--ink-soft)}
+  .contact-table .tbd{color:var(--ink-light);font-style:italic}
+
+  /* ============ 页脚 ============ */
+  footer{
+    background:#2a1a1a;color:#C4B080;text-align:center;padding:36px 0;margin-top:40px;
+    border-top:4px solid var(--gold);
+  }
+  footer .quote{
+    font-family:"STSong","SimSun",serif;font-size:18px;letter-spacing:4px;margin-bottom:8px;color:#E8D9B0;
+  }
+  footer .small{font-size:13px;color:#8a7560}
+
+  /* ============ 响应式 ============ */
+  @media(max-width:900px){
+    .overview-grid{grid-template-columns:repeat(2,1fr)}
+    .qa-grid{grid-template-columns:1fr}
+    .notice-wrap{grid-template-columns:1fr}
+    .hero h1{font-size:34px;letter-spacing:4px}
+    .day-panel{padding:20px}
+    .schedule .time{flex:0 0 70px}
+  }
+  @media(max-width:560px){
+    .overview-grid{grid-template-columns:1fr}
+  }
+
+  /* ============ 历史文化小机器人 ============ */
+  .bot-wrap{
+    max-width:760px;margin:0 auto 40px;background:var(--card);
+    border-radius:16px;box-shadow:var(--shadow);overflow:hidden;
+    border:1px solid var(--line-soft);
+  }
+  .bot-header{
+    background:linear-gradient(135deg,var(--jade) 0%,var(--jade-soft) 100%);
+    color:#fff;padding:16px 22px;display:flex;align-items:center;gap:14px;
+  }
+  .bot-avatar{
+    flex:0 0 48px;width:48px;height:48px;border-radius:50%;
+    background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+    animation:botFloat 3s ease-in-out infinite;
+  }
+  @keyframes botFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .bot-header .bot-name{font-family:"STSong","SimSun",serif;font-size:19px;letter-spacing:1px;font-weight:700}
+  .bot-header .bot-role{font-size:12px;color:#e8f2ec;margin-top:2px}
+  .bot-header .bot-online{margin-left:auto;font-size:12px;display:flex;align-items:center;gap:6px;color:#e8f2ec}
+  .bot-header .bot-online .dot{width:8px;height:8px;border-radius:50%;background:#8ff0b0;box-shadow:0 0 6px #8ff0b0;animation:pulse 1.8s infinite}
+
+  .bot-body{
+    height:400px;overflow-y:auto;padding:20px 22px;
+    background:linear-gradient(180deg,#fbf8f0 0%,#f5efe0 100%);
+    display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;
+  }
+  .bot-body::-webkit-scrollbar{width:8px}
+  .bot-body::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+
+  .msg{display:flex;gap:10px;align-items:flex-end;max-width:88%;animation:msgIn .3s ease}
+  @keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .msg .mini-avatar{
+    flex:0 0 32px;width:32px;height:32px;border-radius:50%;
+    background:var(--jade);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:17px;box-shadow:var(--shadow);
+  }
+  .msg .bubble{
+    padding:11px 15px;border-radius:14px;font-size:14.5px;line-height:1.75;
+    box-shadow:0 2px 8px rgba(70,50,30,.08);
+  }
+  .msg.bot .bubble{background:#fff;color:var(--ink);border-top-left-radius:4px;border:1px solid var(--line-soft)}
+  .msg.bot .bubble b{color:var(--vermilion)}
+  .msg.user{align-self:flex-end;flex-direction:row-reverse}
+  .msg.user .bubble{background:linear-gradient(135deg,var(--vermilion) 0%,var(--vermilion-soft) 100%);color:#fff;border-top-right-radius:4px}
+  .msg.user .mini-avatar{background:var(--gold)}
+
+  .bot-typing .bubble{display:flex;gap:5px;align-items:center;padding:14px 16px}
+  .bot-typing .bubble span{width:7px;height:7px;border-radius:50%;background:var(--jade-soft);animation:typing 1.2s infinite}
+  .bot-typing .bubble span:nth-child(2){animation-delay:.2s}
+  .bot-typing .bubble span:nth-child(3){animation-delay:.4s}
+  @keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+
+  .bot-chips{padding:12px 22px 4px;display:flex;flex-wrap:wrap;gap:8px;background:var(--card);border-top:1px solid var(--line-soft)}
+  .bot-chips .chip-label{width:100%;font-size:12px;color:var(--ink-light);margin-bottom:2px}
+  .chip{
+    background:var(--paper-warm);border:1px solid var(--line);color:var(--vermilion-deep);
+    font-family:inherit;font-size:13px;padding:6px 13px;border-radius:16px;cursor:pointer;transition:.2s;
+  }
+  .chip:hover{background:var(--vermilion);color:#fff;border-color:var(--vermilion);transform:translateY(-1px)}
+
+  .bot-input-row{display:flex;gap:10px;padding:14px 22px 18px;background:var(--card)}
+  .bot-input-row input{
+    flex:1;border:1.5px solid var(--line);border-radius:24px;padding:11px 18px;
+    font-family:inherit;font-size:14.5px;color:var(--ink);background:#fbf8f0;outline:none;transition:.2s;
+  }
+  .bot-input-row input:focus{border-color:var(--jade);background:#fff;box-shadow:0 0 0 3px rgba(61,107,90,.12)}
+  .bot-input-row button{
+    flex:0 0 auto;border:none;background:linear-gradient(135deg,var(--vermilion) 0%,var(--vermilion-soft) 100%);
+    color:#fff;font-family:inherit;font-size:14.5px;font-weight:600;padding:0 24px;border-radius:24px;cursor:pointer;transition:.2s;
+  }
+  .bot-input-row button:hover{background:var(--vermilion-deep);transform:translateY(-1px)}
+  .bot-input-row button:active{transform:translateY(0)}
+
+  @media(max-width:900px){
+    .bot-body{height:340px}
+    .msg{max-width:94%}
+  }
+
+  /* ---- 机器人设置 / 语音 ---- */
+  .bot-set-btn{
+    margin-left:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+    color:#fff;font-size:16px;width:34px;height:34px;border-radius:50%;cursor:pointer;transition:.2s;
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .bot-set-btn:hover{background:rgba(255,255,255,.32);transform:rotate(30deg)}
+  .bot-settings{
+    display:none;background:#fbf8f0;border-bottom:1px solid var(--line-soft);padding:16px 22px;
+  }
+  .bot-settings.open{display:block;animation:fadeIn .3s}
+  .bot-settings .set-title{font-size:13px;font-weight:700;color:var(--jade);margin-bottom:4px;letter-spacing:1px}
+  .bot-settings .set-desc{font-size:12px;color:var(--ink-light);line-height:1.7;margin-bottom:12px}
+  .bot-settings .set-desc a{color:var(--vermilion)}
+  .bot-settings label{display:block;font-size:12px;color:var(--ink-soft);margin:8px 0 3px}
+  .bot-settings input,.bot-settings select{
+    width:100%;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;
+    font-family:inherit;font-size:13px;color:var(--ink);background:#fff;outline:none;
+  }
+  .bot-settings input:focus,.bot-settings select:focus{border-color:var(--jade)}
+  .bot-settings .set-row{display:flex;gap:10px;flex-wrap:wrap}
+  .bot-settings .set-row>div{flex:1;min-width:140px}
+  .bot-settings .set-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .bot-settings .set-save{background:var(--jade);color:#fff;border:none;font-family:inherit;font-size:13px;
+    font-weight:600;padding:8px 18px;border-radius:8px;cursor:pointer}
+  .bot-settings .set-save:hover{background:#345c4d}
+  .bot-settings .set-clear{background:none;border:1px solid var(--line);color:var(--ink-soft);
+    font-family:inherit;font-size:13px;padding:8px 14px;border-radius:8px;cursor:pointer}
+  .bot-settings .set-clear:hover{border-color:var(--vermilion);color:var(--vermilion)}
+  .bot-settings .set-status{font-size:12px;color:var(--ink-light)}
+  .bot-mode-badge{margin-left:8px;font-size:11px;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.2);color:#eafff2}
+
+  .bot-mic{
+    flex:0 0 auto;border:1.5px solid var(--line);background:#fbf8f0;color:var(--vermilion);
+    font-size:18px;width:46px;border-radius:24px;cursor:pointer;transition:.2s;
+  }
+  .bot-mic:hover{border-color:var(--jade);background:#fff}
+  .bot-mic.recording{background:var(--vermilion);color:#fff;border-color:var(--vermilion);animation:micPulse 1.2s infinite}
+  @keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(139,42,42,.5)}50%{box-shadow:0 0 0 8px rgba(139,42,42,0)}}
+
+  /* ============ 景点历史讲解视频 ============ */
+  .video-intro{text-align:center;color:var(--ink-soft);font-size:14px;margin:-6px 0 26px}
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin-bottom:44px}
+  .vid-card{
+    background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid var(--line-soft);display:flex;flex-direction:column;
+  }
+  .vid-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+  .vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vid-cover{
+    position:absolute;inset:0;cursor:pointer;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(135deg,#3a1d1d 0%,#5c2424 60%,#7a2e2e 100%);color:#fff;text-align:center;padding:18px;
+  }
+  .vid-cover .play-ico{
+    width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.6);
+    display:flex;align-items:center;justify-content:center;font-size:24px;transition:.2s;
+  }
+  .vid-cover:hover .play-ico{background:var(--vermilion);border-color:var(--vermilion);transform:scale(1.08)}
+  .vid-cover .cov-tip{font-size:12px;color:#E8D9B0;letter-spacing:1px}
+  .vid-meta{padding:14px 18px 16px}
+  .vid-meta .vid-scene{
+    display:inline-block;background:var(--paper-warm);color:var(--vermilion-deep);
+    font-size:12px;font-weight:700;padding:2px 10px;border-radius:3px;margin-bottom:8px;
+  }
+  .vid-meta h4{font-size:15px;color:var(--ink);line-height:1.5;margin-bottom:8px}
+  .vid-meta .vid-stat{font-size:12px;color:var(--ink-light);display:flex;flex-wrap:wrap;gap:12px}
+  .vid-meta .vid-stat b{color:var(--vermilion-soft);font-weight:600}
+  .vid-meta .vid-up{font-size:12px;color:var(--ink-soft);margin-top:6px}
+  .vid-meta .vid-open{color:var(--jade);text-decoration:none;font-size:12px;font-weight:600}
+  .vid-meta .vid-open:hover{text-decoration:underline}
+
+  /* ============ 打印样式 ============ */
+  @media print{
+    body{background:#fff;font-size:11pt}
+    nav,.print-btn,.tab-btn,.bot-wrap,.video-grid,.video-intro{display:none}
+    .day-panel{display:block!important;page-break-inside:avoid;box-shadow:none;border:1px solid #ccc;margin-bottom:12px}
+    .qa-block{page-break-inside:avoid;border:1px solid #ccc;box-shadow:none}
+    details{page-break-inside:avoid}
+    details:not([open]) .answer{display:block}
+    details summary::before{display:none}
+    .cl-card input[type=checkbox]{appearance:auto}
+    .cl-add,.cl-del{display:none!important}
+    section{padding:20px 0}
+    .hero{background:#6b1f1f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 封面 ============ -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="seal">2026 暑期</div>
+    <h1>山 西 行 攻 略</h1>
+    <div class="subtitle">大同 · 云冈 · 悬空寺 · 雁门关 · 芦芽山 · 五台山 · 太原</div>
+    <div class="meta">
+      <div class="item">团期<b>7.25 — 8.1</b></div>
+      <div class="item">天数<b>8 天 7 晚</b></div>
+      <div class="item">同行<b>24 人大家庭</b></div>
+      <div class="item">起止<b>深圳 ⇌ 大同/太原</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 导航 ============ -->
+<nav>
+  <div class="wrap">
+    <a href="#overview">行程总览</a>
+    <a href="#daily">每日行程</a>
+    <a href="#qa">景点百问</a>
+    <a href="#checklist">装备清单</a>
+    <a href="#food">美食地图</a>
+    <a href="#notice">联系须知</a>
+    <button class="print-btn" onclick="window.print()">🖨 打印随身版</button>
+  </div>
+</nav>
+
+<!-- ============ 行程总览 ============ -->
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="deco">— 行 程 总 览 —</div>
+      <h2>八 天 七 晚</h2>
+      <div class="line"></div>
+    </div>
+    <div class="overview-grid">
+      <a class="day-card" data-day="1">
+        <span class="day-tag">D1</span>
+        <div class="date">7月25日 周六</div>
+        <h4>深圳 → 大同</h4>
+        <div class="place">大同古城初印象</div>
+        <div class="hotel">🏨 花筑如梦民宿（古城包栋）</div>
+        <div class="drive">车程 0 · 自由行</div>
+      </a>
+      <a class="day-card" data-day="2">
+        <span class="day-tag">D2</span>
+        <div class="date">7月26日 周日</div>
+        <h4>云冈石窟</h4>
+        <div class="place">华严寺 · 善化寺</div>
+        <div class="hotel">🏨 花筑如梦民宿</div>
+        <div class="drive">车程 1h · 自由行</div>
+      </a>
+      <a class="day-card" data-day="3">
+        <span class="day-tag">D3</span>
+        <div class="date">7月27日 周一</div>
+        <h4>悬空寺 → 雁门关</h4>
+        <div class="place">大同 → 宁武</div>
+        <div class="hotel">🏨 云水小镇农家院</div>
+        <div class="drive">车程 4h · 跟团</div>
+      </a>
+      <a class="day-card" data-day="4">
+        <span class="day-tag">D4</span>
+        <div class="date">7月28日 周二</div>
+        <h4>芦芽山西线</h4>
+        <div class="place">马仑草原 · 情人谷</div>
+        <div class="hotel">🏨 云水小镇农家院</div>
+        <div class="drive">车程 30min · 跟团</div>
+      </a>
+      <a class="day-card" data-day="5">
+        <span class="day-tag">D5</span>
+        <div class="date">7月29日 周三</div>
+        <h4>芦芽山徒步</h4>
+        <div class="place">马仑村 · 悬空村</div>
+        <div class="hotel">🏨 云水小镇农家院</div>
+        <div class="drive">车程 30min · 跟团</div>
+      </a>
+      <a class="day-card" data-day="6">
+        <span class="day-tag">D6</span>
+        <div class="date">7月30日 周四</div>
+        <h4>万年冰洞 → 五台山</h4>
+        <div class="place">宁武 → 五台县</div>
+        <div class="hotel">🏨 全季酒店（五台山店）</div>
+        <div class="drive">车程 4.5h · 跟团</div>
+      </a>
+      <a class="day-card" data-day="7">
+        <span class="day-tag">D7</span>
+        <div class="date">7月31日 周五</div>
+        <h4>五台山深度游</h4>
+        <div class="place">殊像寺 · 塔院寺 · 菩萨顶</div>
+        <div class="hotel">🏨 全季酒店</div>
+        <div class="drive">景区内 · 中巴随行</div>
+      </a>
+      <a class="day-card" data-day="8">
+        <span class="day-tag">D8</span>
+        <div class="date">8月1日 周六</div>
+        <h4>五台山 → 太原 → 深圳</h4>
+        <div class="place">晨步 · 返程</div>
+        <div class="hotel">🏨 温馨的家</div>
+        <div class="drive">车程 3h + 飞行 4h</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 每日行程 ============ -->
+<section id="daily" style="background:linear-gradient(180deg,var(--paper) 0%,var(--paper-warm) 100%)">
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="deco">— 每 日 详 程 —</div>
+      <h2>一 天 一 看</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="1">D1 抵达大同</button>
+      <button class="tab-btn" data-tab="2">D2 云冈石窟</button>
+      <button class="tab-btn" data-tab="3">D3 悬空寺·雁门关</button>
+      <button class="tab-btn" data-tab="4">D4 芦芽山西线</button>
+      <button class="tab-btn" data-tab="5">D5 芦芽山徒步</button>
+      <button class="tab-btn" data-tab="6">D6 冰洞→五台山</button>
+      <button class="tab-btn" data-tab="7">D7 五台山</button>
+      <button class="tab-btn" data-tab="8">D8 返程</button>
+    </div>
+
+    <!-- D1 -->
+    <div class="day-panel active" data-panel="1">
+      <div class="head">
+        <h3>D1 · 抵达大同，古城初印象</h3>
+        <div class="meta-info">7月25日 周六<br><b>自由行 · 无导游无车</b></div>
+      </div>
+      <ul class="schedule">
+        <li><div class="time">上午</div><div class="content">
+          <div class="act">深圳 ✈ 大同</div>
+          <div class="desc">参考航班 DZ6231 / 10:05–13:20 直飞。抵达大同云冈机场后打车约 40 分钟赴古城。</div>
+        </div></li>
+        <li><div class="time">下午</div><div class="content">
+          <div class="act">入住民宿 · 古城自由活动</div>
+          <div class="desc">大同古城花筑如梦民宿（大同古城墙华严寺店）办理入住。</div>
+          <span class="poi">九龙壁</span><span class="poi">东南邑历史文化街区</span>
+          <div class="desc">17 处不可移动文物院落与 15 处历史建筑院落，里坊制格局融合现代美学。</div>
+        </div></li>
+        <li><div class="time">傍晚</div><div class="content">
+          <div class="act">🌟 特色活动：环护城河慢跑</div>
+          <div class="desc">波光绕古城墙，清风拂面，在烟火与古韵间舒展身心。城墙比西安还高 2 米！</div>
+        </div></li>
+        <li><div class="time">晚上</div><div class="content">
+          <div class="act">古城夜游 · 自理晚餐</div>
+          <div class="desc">古城夜景流光溢彩。晚餐推荐：浑源凉粉、百花烧麦、大同黄糕、羊杂、莜面、刀削面。</div>
+          <span class="poi">民宿 KTV</span><span class="poi">桌游</span><span class="poi">打牌</span>
+        </div></li>
+      </ul>
+      <div class="day-knowledge">
+        <div class="k-title">📖 古城小知识</div>
+        <p>大同古称「平城」，是北魏京都、辽金陪都、明清重镇，建城史逾 2000 年，是中国九大古都之一。现城墙主体奠定于明代洪武五年（1372 年），大将军徐达在辽金元旧土城基础上增筑。</p>
+      </div>
+    </div>
+
+    <!-- D2 -->
+    <div class="day-panel" data-panel="2">
+      <div class="head">
+        <h3>D2 · 世界遗产巡礼 · 云冈石窟</h3>
+        <div class="meta-info">7月26日 周日<br><b>自由行 · 无导游无车</b></div>
+      </div>
+      <ul class="schedule">
+        <li><div class="time">上午</div><div class="content">
+          <div class="act">打车赴【云冈石窟】（30 分钟车程）</div>
+          <div class="desc">建议预约 7:30–10:00 场次，含电瓶车，游览约 2 小时。</div>
+          <span class="poi">昙曜五窟</span><span class="poi">第20窟露天大佛</span><span class="poi">五华洞</span>
+        </div></li>
+        <li><div class="time">下午</div><div class="content">
+          <div class="act">返回大同古城 · 古建巡礼</div>
+          <span class="poi">大同古城墙</span><span class="poi">华严寺</span><span class="poi">善化寺</span>
+          <div class="desc">华严寺是中国最完整辽金建筑群，「合掌露齿菩萨」被誉为东方维纳斯。善化寺俗称南寺，体现唐宋至辽金建筑演变。</div>
+        </div></li>
+        <li><div class="time">晚上</div><div class="content">
+          <div class="act">民宿活动 / 古城再逛</div>
+        </div></li>
+      </ul>
+      <div class="day-tips"><b>抢票提醒：</b>门票务必提前在「云冈石窟文旅」小程序完成团队预约，24 人信息批量导入。旺季 120 元/人，电瓶车当天景区购买。</div>
+      <div class="day-knowledge">
+        <div class="k-title">📖 云冈小知识</div>
+        <p>云冈石窟是北魏皇家开凿的艺术殿堂，拓跋皇室用 64 年精心营造。现存主要洞窟 45 个，大小窟龛 252 个，石雕造像 51000 余躯，与敦煌莫高窟、洛阳龙门石窟、天水麦积山石窟并称中国四大石窟。</p>
+      </div>
+    </div>
+
+    <!-- D3 -->
+    <div class="day-panel" data-panel="3">
+      <div class="head">
+        <h3>D3 · 悬空寺 · 雁门关 · 赴宁武</h3>
+        <div class="meta-info">7月27日 周一<br><b>跟团 · 导游+中巴</b><br>今日车程约 4h</div>
+      </div>
+      <ul class="schedule">
+        <li><div class="time">上午</div><div class="content">
+          <div class="act">乘车赴浑源县【悬空寺】（约 1.5h）</div>
+          <div class="desc">含大门票 + 小交通 20 元，登临费 100 元/人需自行预约。</div>
+          <span class="poi">李白"壮观"石刻</span><span class="poi">悬空木栈道</span><span class="poi">三教殿</span>
+          <div class="desc">素有「悬空寺，半天高，三根马尾空中吊」的俚语，国内仅存的佛、道、儒三教合一独特寺庙。</div>
+        </div></li>
+        <li><div class="time">下午</div><div class="content">
+          <div class="act">乘车赴代县【雁门关】（约 1.5h）</div>
+          <div class="desc">长城上的重要关隘，被誉为「中华第一关」，规划面积 30 平方公里。</div>
+          <span class="poi">关城</span><span class="poi">长城</span><span class="poi">兵堡</span>
+        </div></li>
+        <li><div class="time">傍晚</div><div class="content">
+          <div class="act">乘车赴宁武（约 1.5h）</div>
+          <div class="desc">入住云水小镇农家院，依汾河公园而建，配茶台、麻将桌、KTV，可围炉煮茶、自助烧烤。</div>
+        </div></li>
+      </ul>
+      <div class="day-tips"><b>⚠ 悬空寺登临票务必在 7/20 晚 20:00 抢！</b>一个账号一周限购 1 次，24 人需多账号同时抢。70 周岁以上、100 公斤以上、心脑血管疾病患者不宜登临。</div>
+    </div>
+
+    <!-- D4 -->
+    <div class="day-panel" data-panel="4">
+      <div class="head">
+        <h3>D4 · 芦芽山西线 · 草原与峡谷</h3>
+        <div class="meta-info">7月28日 周二<br><b>跟团 · 中巴</b><br>景区间约 30min</div>
+      </div>
+      <ul class="schedule">
+        <li><div class="time">上午</div><div class="content">
+          <div class="act">乘车赴【芦芽山旅游度假区】（约 20 分钟）</div>
+          <div class="desc">主峰陡峭形似芦芽而得名，集冰洞、高山、草原、森林、古村于一体。</div>
+        </div></li>
+        <li><div class="time">上午</div><div class="content">
+          <div class="act">【马仑草原】</div>
+          <div class="desc">海拔 2720 米，华北最大的亚高山草甸，木质栈道蜿蜒其中，草原上有北齐长城、舍利塔。</div>
+        </div></li>
+        <li><div class="time">下午</div><div class="content">
+          <div class="act">【情人谷】</div>
+          <div class="desc">位于芦芽山半山腰，长约 5 公里的幽雅沟谷，谷内清泉常年不断，连珠石潭与飞瀑。</div>
+          <span class="poi">情人路</span><span class="poi">相思潭</span><span class="poi">鹊桥</span><span class="poi">连理亭</span>
+        </div></li>
+        <li><div class="time">晚上</div><div class="content">
+          <div class="act">农家小院 · 自助烧烤/下厨</div>
+          <div class="desc">山野烟火相伴，亲友欢聚。</div>
+        </div></li>
+      </ul>
+      <div class="day-tips"><b>镇上购干粮：</b>第二天上山要带上一整天。芦芽山夏季均温 20℃ 左右，是天然空调。</div>
+      <div class="day-knowledge">
+        <div class="k-title">📖 草原小知识</div>
+        <p>马仑草原被称为「山西阿勒泰」，是华北最大的亚高山草甸。海拔 2720 米意味着紫外线强，<b>务必带防晒霜+帽子+墨镜</b>。7-8 月是花开旺季，也是雨季，<b>带雨衣别打伞（防雷击）</b>。</p>
+      </div>
+    </div>
+
+    <!-- D5 -->
+    <div class="day-panel" data-panel="5">
+      <div class="head">
+        <h3>D5 · 山野徒步探秘 · 悬空村</h3>
+        <div class="meta-info">7月29日 周三<br><b>跟团 · 中巴</b><br>景区间约 30-40min</div>
+      </div>
+      <ul class="schedule">
+        <li><div class="time">上午</div><div class="content">
+          <div class="act">🌟 【前后马仑村】轻徒步（约 3 小时，请向导带路）</div>
+          <div class="desc">通往马仑草原的山脚门户村落，古为皇家牧马草场得名，原生态古村落、河谷草甸、森林徒步。</div>
+          <span class="poi">高山草甸林海</span>
+        </div></li>
+        <li><div class="time">中午</div><div class="content">
+          <div class="act">若体力允许可续往【芦芽驿站】</div>
+          <div class="desc">晋北乡村山野风格建筑，适合拍照打卡。</div>
+        </div></li>
+        <li><div class="time">下午</div><div class="content">
+          <div class="act">【汾河源头】</div>
+          <div class="desc">山西母亲河发源地，龙口清泉终年流淌，水质清冽，轻松无攀爬压力。</div>
+          <span class="poi">支锅石（5 分钟打卡）</span>
+        </div></li>
+        <li><div class="time">傍晚</div><div class="content">
+          <div class="act">【悬空村】（游览约 1.5 小时）</div>
+          <div class="desc">深匿八十多万亩原始次生林海，顺崖势建、谷底仰望、好似空楼。木柱支撑屋舍，空中木栈道街巷独具古韵。</div>
+        </div></li>
+      </ul>
+      <div class="day-tips"><b>徒步装备：</b>防滑徒步鞋必备，山区无信号请提前下载离线地图。徒步强度适中，边走边聊边看风景都能坚持下来。</div>
+    </div>
+
+    <!-- D6 -->
+    <div class="day-panel" data-panel="6">
+      <div class="head">
+        <h3>D6 · 万年冰洞 · 赴五台山</h3>
+        <div class="meta-info">7月30日 周四<br><b>跟团 · 中巴</b><br>今日车程约 4.5h</div>
+      </div>
+      <ul class="schedule">
+        <li><div class="time">上午</div><div class="content">
+          <div class="act">🧊 【万年冰洞】（游览约 1.5 小时）</div>
+          <div class="desc">形成于新生代第四纪冰川期，距今约 300 万年。中国迄今发现的最大冰洞，洞内恒温零下 5℃。</div>
+          <span class="poi">冰柱</span><span class="poi">冰帘</span><span class="poi">冰瀑</span>
+          <div class="desc">奇观：与冰洞相距不到 200 米处有千年不熄的地火，冰火共存于同一山。</div>
+        </div></li>
+        <li><div class="time">中午</div><div class="content">
+          <div class="act">宁武午餐</div>
+        </div></li>
+        <li><div class="time">下午</div><div class="content">
+          <div class="act">乘车赴五台县（约 4.5 小时）</div>
+          <div class="desc">入住全季酒店（五台山风景区店），台怀街 35 号，2024 年开业。</div>
+        </div></li>
+        <li><div class="time">晚上</div><div class="content">
+          <div class="act">酒店休息调整</div>
+          <div class="desc">酒店位于五台山核心地带，周边环绕五爷庙、殊像寺等，步行可达。设健身房、洗衣机。</div>
+        </div></li>
+      </ul>
+      <div class="day-tips"><b>🧥 必带厚外套！</b>冰洞内零下 5℃，外面 30℃ 的高温天进去也冷。可租军大衣 20 元，穿长裤。这天行程较赶，冰洞尽量早点去。</div>
+    </div>
+
+    <!-- D7 -->
+    <div class="day-panel" data-panel="7">
+      <div class="head">
+        <h3>D7 · 五台山深度游</h3>
+        <div class="meta-info">7月31日 周五<br><b>中巴随行 · 无导游</b></div>
+      </div>
+      <ul class="schedule">
+        <li><div class="time">上午</div><div class="content">
+          <div class="act">【殊像寺】</div>
+          <div class="desc">五台山五大禅林之一，文殊菩萨祖庭。殿内 9.87 米高的明代文殊骑狮塑像，是台怀镇诸寺中最高彩塑文殊像。殿壁五百罗汉渡江为五台独家。</div>
+        </div></li>
+        <li><div class="time">上午</div><div class="content">
+          <div class="act">【塔院寺】</div>
+          <div class="desc">大白塔通高 75.3 米，元代覆钵式造型，塔顶悬挂 252 枚铜铃，五台山标志性建筑。由尼泊尔匠师阿尼哥设计。</div>
+        </div></li>
+        <li><div class="time">下午</div><div class="content">
+          <div class="act">【菩萨顶】</div>
+          <div class="desc">五台山规模最大的藏传佛教寺院，皇家行宫。康熙、乾隆多次驻跸于此，108 级台阶，可俯瞰台怀镇全景。</div>
+        </div></li>
+        <li><div class="time">下午</div><div class="content">
+          <div class="act">【五爷庙（万佛阁）】</div>
+          <div class="desc">五台山人气最高的寺院，祈福许愿圣地。</div>
+        </div></li>
+      </ul>
+      <div class="day-knowledge">
+        <div class="k-title">📖 五台小知识</div>
+        <p>全季酒店位置绝佳，步行可达：碧山寺（255m）、集福寺（639m）、殊像寺（900m）、五爷庙（1km）、黛螺顶（1.2km，1080 级台阶=小朝台）、塔院寺（1.8km）。各家庭可自由选择心仪的寺庙祈福或乡村漫步。</p>
+      </div>
+    </div>
+
+    <!-- D8 -->
+    <div class="day-panel" data-panel="8">
+      <div class="head">
+        <h3>D8 · 晨步 · 返程</h3>
+        <div class="meta-info">8月1日 周六<br><b>中巴 + 飞机</b></div>
+      </div>
+      <ul class="schedule">
+        <li><div class="time">清晨</div><div class="content">
+          <div class="act">🌟 山野晨步（推荐）</div>
+          <div class="desc">酒店出门即乡村缓坡小路，沿村道往后山走。亮点：清晨山间薄雾、农田山林环绕，能远眺台怀镇寺庙群屋顶。</div>
+          <div class="desc">路线：酒店停车场 → 村内石板路 → 后山观景小平台，往返 30 分钟。</div>
+        </div></li>
+        <li><div class="time">上午</div><div class="content">
+          <div class="act">步行 5 分钟【碧山寺】（免费）</div>
+          <div class="desc">山门开阔、古松参天，殿宇安静无旅行团。院外小路临山，清晨雾气氛围感强。</div>
+          <span class="poi">集福寺（639m，尼姑道场）</span>
+        </div></li>
+        <li><div class="time">中午</div><div class="content">
+          <div class="act">小半天自由活动 · 退房</div>
+        </div></li>
+        <li><div class="time">下午</div><div class="content">
+          <div class="act">乘车赴太原（约 3 小时）· 用餐</div>
+          <div class="desc">前往武宿国际机场。</div>
+        </div></li>
+        <li><div class="time">傍晚</div><div class="content">
+          <div class="act">太原 ✈ 深圳</div>
+          <div class="desc">参考航班 ZH9134 / 16:55–20:00 直飞。全程结束！</div>
+        </div></li>
+      </ul>
+      <div class="day-tips"><b>返程提醒：</b>请务必带上有效身份证件，穿运动鞋或平底鞋。贵重物品随身携带，请结伴出行。</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 景点百问 ============ -->
+<section id="qa">
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="deco">— 景 点 百 问 —</div>
+      <h2>大 人 小 孩 都 能 懂 的 历 史 课</h2>
+      <div class="line"></div>
+    </div>
+    <div style="text-align:center;color:var(--ink-soft);font-size:14px;margin-top:-22px;margin-bottom:32px">和小机器人「文文」🤖 聊聊山西的历史文化 —— 可以<b>打字或语音提问</b>，它<b>记得住聊过的内容</b>，还能追问。下面也为每个景点找了<b>B 站历史讲解视频</b> · 建议出发前和孩子一起看</div>
+
+    <!-- 历史文化小机器人 -->
+    <div class="bot-wrap" id="bot">
+      <div class="bot-header">
+        <div class="bot-avatar">🤖</div>
+        <div>
+          <div class="bot-name">文文 · 山西历史小导游<span class="bot-mode-badge" id="botModeBadge">离线问答</span></div>
+          <div class="bot-role">专门陪小朋友聊山西的历史和文化 · 打字或点🎤语音都行</div>
+        </div>
+        <div class="bot-online"><span class="dot"></span>在线</div>
+        <button class="bot-set-btn" id="botSettingsBtn" title="AI 设置">⚙</button>
+      </div>
+      <div class="bot-settings" id="botSettings">
+        <div class="set-title">🧠 AI 记忆模式</div>
+        <div class="set-desc">
+          部署到网上后，文文会通过<b>安全的云端接口</b>回答（密钥不在网页里）。<br>
+          对话记忆只保存在<b>你自己的手机/电脑浏览器</b>里，互不影响。本地双击打开文件时，若连不上云端会自动用离线问答。
+        </div>
+        <div class="set-actions">
+          <button class="set-clear" id="setClearChat">清空对话记忆</button>
+          <span class="set-status" id="setStatus"></span>
+        </div>
+      </div>
+      <div class="bot-body" id="botBody">
+        <div class="msg bot">
+          <div class="mini-avatar">🤖</div>
+          <div class="bubble">嗨，我是<b>文文</b>！😊 这次山西之旅会看到好多有 1500 年历史的宝贝。<br>关于云冈石窟、悬空寺、雁门关、五台山、大同古城……任何历史文化问题都可以问我。<br>不知道问什么？点点下面的<b>问题气泡</b>就行啦！</div>
+        </div>
+      </div>
+      <div class="bot-chips" id="botChips">
+        <div class="chip-label">💡 试试这些问题（点一下就问）：</div>
+        <button class="chip">云冈石窟是谁造的？</button>
+        <button class="chip">悬空寺为什么不会掉下来？</button>
+        <button class="chip">雁门关为什么叫中华第一关？</button>
+        <button class="chip">万年冰洞夏天为什么不化？</button>
+        <button class="chip">五爷庙为什么那么灵？</button>
+        <button class="chip">大同城墙比西安还高吗？</button>
+      </div>
+      <div class="bot-input-row">
+        <button id="botMic" class="bot-mic" title="点一下用说的提问">🎤</button>
+        <input type="text" id="botInput" placeholder="打字，或点左边🎤说给文文听…" autocomplete="off">
+        <button id="botSend">发送</button>
+      </div>
+    </div>
+
+    <div class="qa-picker-title">👇 想了解哪个景点？点一下就看它的历史小问答（一次只看一个，不用一直翻）</div>
+    <div class="qa-tabs" id="qaTabs">
+      <button class="qa-tab active" data-qa="0"><span class="qa-tab-ico">🗿</span>云冈石窟</button>
+      <button class="qa-tab" data-qa="1"><span class="qa-tab-ico">🏯</span>悬空寺</button>
+      <button class="qa-tab" data-qa="2"><span class="qa-tab-ico">🏔️</span>雁门关</button>
+      <button class="qa-tab" data-qa="3"><span class="qa-tab-ico">❄️</span>芦芽山·万年冰洞</button>
+      <button class="qa-tab" data-qa="4"><span class="qa-tab-ico">🙏</span>五台山</button>
+      <button class="qa-tab" data-qa="5"><span class="qa-tab-ico">🏛️</span>大同古城</button>
+    </div>
+    <div class="qa-stack" id="qaStack">
+
+      <!-- 云冈石窟 -->
+      <div class="qa-block">
+        <div class="qa-head">
+          <h3>云冈石窟</h3>
+          <div class="en">Yungang Grottoes · 世界文化遗产 · 北魏皇家造像</div>
+        </div>
+        <div class="qa-body">
+          <details><summary>云冈石窟为什么对中国这么重要？</summary>
+            <div class="answer">它是中国佛教艺术的<b>第一个巅峰</b>。北魏王朝定都大同时期（公元 460 年起），用 64 年精心营造。它见证了佛教从西域传入中原的<b>"汉化"过程</b>——早期造像还带着希腊、印度风格，晚期已经完全是中原面相了。和敦煌莫高窟、洛阳龙门石窟、天水麦积山石窟并称<b>中国四大石窟</b>。</div>
+          </details>
+          <details><summary>是谁下令开凿的？为什么在大同？</summary>
+            <div class="answer">北魏文成帝下令，高僧<b>昙曜</b>主持开凿。大同当时叫"平城"，是北魏首都（398-494 年）。皇帝想把皇权与佛法绑定，让百姓觉得皇帝就是佛的化身，所以造的佛像面容都像北魏皇帝。</div>
+          </details>
+          <details><summary>"昙曜五窟"是什么？为什么必看？</summary>
+            <div class="answer">最早的 5 个洞窟（第 16-20 窟），由昙曜法师主持开凿。每窟一尊大佛，象征北魏五位皇帝。<b>第 20 窟的露天大佛</b>是云冈的标志，高达 13.7 米，原本也有屋顶，但前壁坍塌后佛像露天，反而成了最震撼的画面。</div>
+          </details>
+          <details><summary>看石窟有推荐的顺序吗？</summary>
+            <div class="answer">建议<b>由东向西</b>：第 1-3 窟（塔庙窟）→ 第 5-6 窟（最华丽的双窟，第 6 窟有完整佛传故事）→ 第 9-13 窟（五华洞，彩绘最丰富）→ 第 16-20 窟（昙曜五窟）。注意：<b>第 5、16、18 窟及第 33-37 窟因维护可能暂不开放</b>，以现场为准。</div>
+          </details>
+          <details><summary>小朋友可以关注什么有趣的细节？</summary>
+            <div class="answer">找找看：① <b>第 3 窟</b>里的大佛下巴有个小洞，传说是被雷劈过；② <b>第 6 窟</b>里有"接生婆"浮雕，讲佛陀出生的故事；③ <b>音乐窟</b>（第 12 窟）里有吹箫、弹琵琶的飞天，是古代"乐队"。</div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 悬空寺 -->
+      <div class="qa-block">
+        <div class="qa-head">
+          <h3>悬空寺</h3>
+          <div class="en">Xuankong Temple · 北魏遗存 · 世界十大奇险建筑</div>
+        </div>
+        <div class="qa-body">
+          <details><summary>悬空寺为什么能悬在崖上 1500 年不倒？</summary>
+            <div class="answer">关键不是下面那些看似支撑的<b>细木柱</b>（很多其实后来加的、甚至悬空不承重），而是<b>插入崖壁的横木梁</b>。工匠在崖壁凿洞，插入用桐油浸过的铁扁担木梁，深达崖内数米，寺庙的重量主要靠这些横梁挂在崖上。<b> "悬"不是"撑"</b>，是"挂"！</div>
+          </details>
+          <details><summary>"三教合一"是什么意思？为什么独一无二？</summary>
+            <div class="answer">悬空寺内同时供奉<b>佛教的释迦牟尼、道教的老子、儒家的孔子</b>。中国古代大多数寺庙只信一教，把三教放一起非常罕见。北魏时期民族融合、思想开放，三教合一是当时"和而不同"思想的体现。</div>
+          </details>
+          <details><summary>李白题的"壮观"二字为什么多了一点？</summary>
+            <div class="answer">寺下岩石上有李白手书"壮观"二字，但"壮"字<b>多写了一点</b>。传说是李白看完觉得太壮观了，一点不够表达，又加了一点，意思是"比壮观还多一点"。后人把这看作诗仙的浪漫。</div>
+          </details>
+          <details><summary>为什么登临票这么难抢？</summary>
+            <div class="answer">悬空寺是<b>纯木质悬挑结构</b>，承载能力有限，栈道很多地方仅容 1 人通过。2026 年 4 月起每日登临票仅 <b>2475 张</b>，而且逐年减量。<b>不上栈道等于白来</b>，所以旺季一票难求。</div>
+          </details>
+          <details><summary>谁不适合登临？小朋友能上吗？</summary>
+            <div class="answer">景区明确提示：<b>70 周岁以上、100 公斤以上、心脑血管疾病、中重度呼吸系统疾病、恐高、晕眩</b>人群不宜登临。小朋友可以登，但<b>必须有家长全程牵扶</b>，栈道窄、脚下是百米峡谷。可先在山下广场远观拍照。</div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 雁门关 -->
+      <div class="qa-block">
+        <div class="qa-head">
+          <h3>雁门关</h3>
+          <div class="en">Yanmen Pass · 长城重要关隘 · "中华第一关"</div>
+        </div>
+        <div class="qa-body">
+          <details><summary>为什么叫"中华第一关"？</summary>
+            <div class="answer">雁门关是中国历史上<b>发生战争最多、影响最深</b>的关隘之一。它扼守大同盆地与忻州盆地的咽喉，是中原王朝抵御北方游牧民族的<b>第一道防线</b>。从战国到抗日战争，这里有记载的战事<b>超过 150 次</b>，被誉为"中华第一关"。</div>
+          </details>
+          <details><summary>为什么叫"雁门"？大雁真的从这里过吗？</summary>
+            <div class="answer">是的。两山对峙，形状像门，每年春秋<b>大雁南飞北迁都从这里通过</b>，故名雁门。古人观察到大雁迁徙路线经过这里，是少有的、名字直接来自自然现象的名关。</div>
+          </details>
+          <details><summary>"杨家将"和雁门关什么关系？</summary>
+            <div class="answer">北宋名将<b>杨业（杨老令公）</b>曾镇守雁门关，多次击退辽军。最后一次因寡不敌众被俘，绝食三天殉国。后世把杨家将的故事搬上戏曲舞台，雁门关也因此成为<b>"忠义"的象征</b>。附近有"杨家将祠"。</div>
+          </details>
+          <details><summary>古代这里发生过哪些大事？</summary>
+            <div class="answer">① <b>战国</b>李牧在此大破匈奴 10 万骑兵；② <b>汉高祖</b>刘邦在此被匈奴围困 7 天（白登之围）；③ <b>唐代</b>郭子仪在此平定安史之乱后驻守；④ <b>北宋</b>杨家将抗辽；⑤ <b>1937 年</b>八路军在此伏击日军（雁门关伏击战）。</div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 芦芽山 -->
+      <div class="qa-block">
+        <div class="qa-head">
+          <h3>芦芽山 · 万年冰洞</h3>
+          <div class="en">Luya Mountain · "山西阿勒泰" · 三百万年冰洞</div>
+        </div>
+        <div class="qa-body">
+          <details><summary>万年冰洞是怎么形成的？为什么夏天不化？</summary>
+            <div class="answer">形成于<b>新生代第四纪冰川期</b>，距今约 300 万年。它之所以夏天不化，是因为洞口位于山体阴坡，冬季冷空气沉入洞底，夏季外界热空气难以进入，形成<b>"天然冷库"效应</b>。洞内常年零下 5℃，是中国迄今发现的最大冰洞。</div>
+          </details>
+          <details><summary>为什么说"冰火两重天"是世界奇观？</summary>
+            <div class="answer">距离冰洞<b>不到 200 米</b>的地方，有一处<b>千年不熄的"地火"</b>（煤层自燃）。一冰一火，本是相克，却奇妙共存于同一山上，被称作<b>"世界奇观中华一绝"</b>。冰洞是中国最大，地火是煤田自燃。</div>
+          </details>
+          <details><summary>马仑草原为什么叫"山西阿勒泰"？</summary>
+            <div class="answer">海拔 2720 米，是<b>华北最大的亚高山草甸</b>。夏季绿草如茵、野花遍野，牛羊成群，云海日出绝美，氛围像新疆阿勒泰。<b>草原上有北齐长城遗址和舍利塔</b>，是少有的"草原+古长城"组合。</div>
+          </details>
+          <details><summary>悬空村的人为什么住在半山腰？</summary>
+            <div class="answer">古村深匿八十多万亩原始次生林海，<b>不上不下、半山腰上、顺崖势建、谷底仰望、好似空楼</b>。木柱支撑屋舍，空中木栈道作街巷。传说先民为避战乱到此，半山腰既隐蔽又易守难攻，且能就地取材（木材）。</div>
+          </details>
+          <details><summary>山区徒步要注意什么？</summary>
+            <div class="answer">① <b>无信号</b>，提前下载离线地图；② <b>温差 20℃</b>，带冲锋衣/抓绒；③ 7-8 月雨季，<b>带雨衣别打伞（防雷击）</b>；④ <b>防滑徒步鞋必备</b>，悬空村台阶陡峭；⑤ 山上无补给点，自带干粮和水。</div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 五台山 -->
+      <div class="qa-block">
+        <div class="qa-head">
+          <h3>五台山</h3>
+          <div class="en">Mount Wutai · 文殊菩萨道场 · 世界文化景观遗产</div>
+        </div>
+        <div class="qa-body">
+          <details><summary>为什么五台山叫"清凉圣境"？</summary>
+            <div class="answer">五台山由五座台顶组成，<b>北台叶斗峰海拔 3061 米，是华北最高峰</b>（"华北屋脊"）。盛夏平均气温仅 17-24℃，比山下低 10℃ 以上，是<b>天然避暑胜地</b>。佛教称文殊菩萨的智慧能"清凉"烦恼，所以"清凉"既是气候，也是佛理。</div>
+          </details>
+          <details><summary>"大朝台"和"小朝台"有什么区别？</summary>
+            <div class="answer"><b>大朝台</b>：朝拜五个台顶（东、西、南、北、中），每个台顶都有一座寺院供奉一尊文殊菩萨。需要全天，包车或景区朝台车，体力要求高。<b>小朝台</b>：登<b>黛螺顶</b>一次朝拜五方文殊，等于大朝台的"平替"，1080 级台阶（大智路），可坐索道。我们的行程属小朝台级别。</div>
+          </details>
+          <details><summary>五爷庙为什么这么火？</summary>
+            <div class="answer">五爷庙（万佛阁）供奉<b>五龙王</b>，传说是文殊菩萨的化身。民间传说五爷<b>"有求必应"</b>，是五台山许愿最灵的寺院。每天清晨排队祈福的人络绎不绝。<b>许愿成真后需来还愿</b>，是当地讲究。</div>
+          </details>
+          <details><summary>大白塔为什么这么高？谁设计的？</summary>
+            <div class="answer">塔院寺大白塔通高<b>75.3 米</b>，是五台山标志性建筑，塔顶悬挂 <b>252 枚铜铃</b>，风一吹叮当作响。由<b>尼泊尔匠师阿尼哥</b>设计，元代始建。它供奉释迦牟尼舍利，是<b>中国现存最大的覆钵式塔</b>之一。顺时针绕塔祈福是传统。</div>
+          </details>
+          <details><summary>五台山为什么是世界遗产？</summary>
+            <div class="answer">2009 年列入<b>世界文化景观遗产</b>（不是单纯自然或文化，而是"自然与人文融为一体"）。它是中国<b>佛教四大名山之首</b>、<b>世界五大佛教圣地</b>之一。从东汉起就是佛教圣地，现存 86 处宗教活动场所。</div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 大同古城 -->
+      <div class="qa-block">
+        <div class="qa-head">
+          <h3>大同古城</h3>
+          <div class="en">Datong Ancient City · 北魏京都 · 九大古都之一</div>
+        </div>
+        <div class="qa-body">
+          <details><summary>大同城墙真的比西安还高？</summary>
+            <div class="answer">是的！大同古城墙墙体高达 <b>14 米</b>，比西安古城墙还高 <b>2 米</b>；最宽处达 16.6 米，比南京古城墙最宽的地方还宽 6.6 米。现存主体奠定于明代洪武五年（1372 年），大将军<b>徐达</b>督军增筑，是"北方锁钥"。</div>
+          </details>
+          <details><summary>华严寺的"东方维纳斯"是谁？</summary>
+            <div class="answer">华严寺内的<b>"合掌露齿菩萨"</b>。这尊辽代泥塑菩萨像，面容微笑、露齿、合掌，体态婀娜，被艺术史学家称作<b>"东方维纳斯"</b>。辽代佛教造像罕见地带有世俗的、人情味的美感，是中国雕塑史的国宝。</div>
+          </details>
+          <details><summary>九龙壁全国有几座？大同这座有什么特别？</summary>
+            <div class="answer">全国有<b>三座</b>九龙壁：北京故宫一座、北京北海公园一座、<b>大同一座</b>。大同九龙壁是<b>最早、最大</b>的一座，建于明代洪武年间，是朱元璋第十三子代王朱桂府前的照壁。长 45.5 米，比北京那两座早 350 年。</div>
+          </details>
+          <details><summary>大同为什么叫"煤都"又是古都？</summary>
+            <div class="answer">大同地下煤炭储量巨大，是中国最重要的<b>动力煤基地</b>之一，所以叫"煤都"。但同时它建城史逾 <b>2000 年</b>，曾是北魏京都（398-494）、辽金陪都、明清重镇，是<b>中国九大古都</b>之一。"地下黑金，地上古韵"是大同的两面。</div>
+          </details>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== B 站历史讲解视频 ===== -->
+    <div class="sec-title" style="margin-top:40px">
+      <div class="deco">— 看 视 频 学 历 史 —</div>
+      <h2 style="font-size:26px">B 站历史讲解视频</h2>
+      <div class="line"></div>
+    </div>
+    <div class="video-intro">精选了几条画面好、小朋友能听懂的讲解视频 · 点封面即可播放（需联网）</div>
+    <div class="video-grid" id="videoGrid">
+
+      <div class="vid-card">
+        <div class="vid-frame">
+          <div class="vid-cover" onclick="playVid(this,'BV1nr421w7vi')">
+            <div class="play-ico">▶</div><div class="cov-tip">点击播放 · 云冈石窟</div>
+          </div>
+        </div>
+        <div class="vid-meta">
+          <span class="vid-scene">D2 · 云冈石窟</span>
+          <h4>去云冈石窟，到底应该看什么？【文明史诗 · 4K】</h4>
+          <div class="vid-stat"><span><b>星球研究所</b> 出品</span><span>画面精美的科普长片</span></div>
+          <div class="vid-up">先看它，秒懂北魏造像与"昙曜五窟"</div>
+          <a class="vid-open" href="https://www.bilibili.com/video/BV1nr421w7vi/" target="_blank" rel="noopener">在 B 站打开 ↗</a>
+        </div>
+      </div>
+
+      <div class="vid-card">
+        <div class="vid-frame">
+          <div class="vid-cover" onclick="playVid(this,'BV1Ki4y1Y7PT')">
+            <div class="play-ico">▶</div><div class="cov-tip">点击播放 · 悬空寺</div>
+          </div>
+        </div>
+        <div class="vid-meta">
+          <span class="vid-scene">D3 · 悬空寺</span>
+          <h4>悬空寺，被誉为"中国第一空中楼阁"，为何能屹立千年而不倒？</h4>
+          <div class="vid-stat"><span>讲清"横梁挂在崖上"的力学秘密</span></div>
+          <div class="vid-up">看完就知道细木柱其实不承重</div>
+          <a class="vid-open" href="https://www.bilibili.com/video/BV1Ki4y1Y7PT/" target="_blank" rel="noopener">在 B 站打开 ↗</a>
+        </div>
+      </div>
+
+      <div class="vid-card">
+        <div class="vid-frame">
+          <div class="vid-cover" onclick="playVid(this,'BV1W7411n73v')">
+            <div class="play-ico">▶</div><div class="cov-tip">点击播放 · 雁门关</div>
+          </div>
+        </div>
+        <div class="vid-meta">
+          <span class="vid-scene">D3 · 雁门关</span>
+          <h4>看完三维地形图，才明白它为什么叫"中华第一关"</h4>
+          <div class="vid-stat"><span>▶ 播放 <b>31.3万</b></span><span>赞 <b>7209</b></span><span>藏 <b>3375</b></span></div>
+          <div class="vid-up">三维地图直观看关口有多险要</div>
+          <a class="vid-open" href="https://www.bilibili.com/video/BV1W7411n73v/" target="_blank" rel="noopener">在 B 站打开 ↗</a>
+        </div>
+      </div>
+
+      <div class="vid-card">
+        <div class="vid-frame">
+          <div class="vid-cover" onclick="playVid(this,'BV1b24y1E7J7')">
+            <div class="play-ico">▶</div><div class="cov-tip">点击播放 · 万年冰洞</div>
+          </div>
+        </div>
+        <div class="vid-meta">
+          <span class="vid-scene">D6 · 万年冰洞</span>
+          <h4>《地理中国》万年冰洞——夏天为何有冰？隔壁竟是"千年火山"</h4>
+          <div class="vid-stat"><span>央视科教《地理中国》</span><span>冰火两重天科普</span></div>
+          <div class="vid-up">央视科教节目，适合孩子看的地质科普</div>
+          <a class="vid-open" href="https://www.bilibili.com/video/BV1b24y1E7J7/" target="_blank" rel="noopener">在 B 站打开 ↗</a>
+        </div>
+      </div>
+
+      <div class="vid-card">
+        <div class="vid-frame">
+          <div class="vid-cover" onclick="playVid(this,'BV18Z421T7rA')">
+            <div class="play-ico">▶</div><div class="cov-tip">点击播放 · 五台山</div>
+          </div>
+        </div>
+        <div class="vid-meta">
+          <span class="vid-scene">D7 · 五台山</span>
+          <h4>藏在深山的「大唐」——五台山佛光寺的千年传奇</h4>
+          <div class="vid-stat"><span>▶ 播放 <b>20.2万</b></span><span>赞 <b>1.2万</b></span><span>藏 <b>5719</b></span></div>
+          <div class="vid-up">央视新闻出品 · 梁思成林徽因发现唐代木构的故事</div>
+          <a class="vid-open" href="https://www.bilibili.com/video/BV18Z421T7rA/" target="_blank" rel="noopener">在 B 站打开 ↗</a>
+        </div>
+      </div>
+
+      <div class="vid-card">
+        <div class="vid-frame">
+          <div class="vid-cover" onclick="playVid(this,'BV15esaeTE7E')">
+            <div class="play-ico">▶</div><div class="cov-tip">点击播放 · 大同 / 北魏</div>
+          </div>
+        </div>
+        <div class="vid-meta">
+          <span class="vid-scene">D1 · 大同古城 / 北魏</span>
+          <h4>一口气讲完北魏的历史</h4>
+          <div class="vid-stat"><span>▶ 播放 <b>13.7万</b></span><span>赞 <b>2158</b></span><span>藏 <b>2764</b></span></div>
+          <div class="vid-up">大同曾是北魏京都"平城"，看懂北魏就懂了大同</div>
+          <a class="vid-open" href="https://www.bilibili.com/video/BV15esaeTE7E/" target="_blank" rel="noopener">在 B 站打开 ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 装备清单 ============ -->
+<section id="checklist" style="background:linear-gradient(180deg,var(--paper) 0%,var(--paper-warm) 100%)">
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="deco">— 装 备 清 单 —</div>
+      <h2>行 前 必 备</h2>
+      <div class="line"></div>
+    </div>
+    <div class="checklist-intro">勾选状态会自动保存在本机，方便出发前对照检查 · 每家一份<br>每一项后面点「×」可删除，卡片底部可<b>自己添加物品</b> · 增删只保存在你自己的设备上</div>
+
+    <div class="checklist-grid">
+
+      <div class="cl-card">
+        <h4><span class="icon">🧥</span>衣物（山区温差大）</h4>
+        <label><input type="checkbox" data-key="c1"><span>薄羽绒服或抓绒外套（冰洞+山区早晚必备）</span></label>
+        <label><input type="checkbox" data-key="c2"><span>防晒衣 / 速干衣</span></label>
+        <label><input type="checkbox" data-key="c3"><span>防滑徒步鞋（芦芽山徒步必备）</span></label>
+        <label><input type="checkbox" data-key="c4"><span>运动鞋 / 平底鞋（禁高跟鞋）</span></label>
+        <label><input type="checkbox" data-key="c5"><span>换洗衣物（8 天量）</span></label>
+        <label><input type="checkbox" data-key="c6"><span>雨衣（不带伞，防雷击）</span></label>
+      </div>
+
+      <div class="cl-card">
+        <h4><span class="icon">🧴</span>防晒与护理</h4>
+        <label><input type="checkbox" data-key="s1"><span>防晒霜（SPF50+，海拔高紫外线强）</span></label>
+        <label><input type="checkbox" data-key="s2"><span>遮阳帽</span></label>
+        <label><input type="checkbox" data-key="s3"><span>墨镜</span></label>
+        <label><input type="checkbox" data-key="s4"><span>润唇膏（山西干燥）</span></label>
+        <label><input type="checkbox" data-key="s5"><span>保温杯（冰洞接山泉水）</span></label>
+        <label><input type="checkbox" data-key="s6"><span>湿巾/纸巾</span></label>
+      </div>
+
+      <div class="cl-card">
+        <h4><span class="icon">💊</span>常用药品</h4>
+        <label><input type="checkbox" data-key="m1"><span>晕车药（车程长）</span></label>
+        <label><input type="checkbox" data-key="m2"><span>感冒药 / 退烧药</span></label>
+        <label><input type="checkbox" data-key="m3"><span>止泻药（异地饮食）</span></label>
+        <label><input type="checkbox" data-key="m4"><span>创可贴 / 消毒湿巾</span></label>
+        <label><input type="checkbox" data-key="m5"><span>个人常用药（慢性病患者）</span></label>
+        <label><input type="checkbox" data-key="m6"><span>驱蚊水（山区蚊虫）</span></label>
+      </div>
+
+      <div class="cl-card">
+        <h4><span class="icon">📱</span>证件与电子</h4>
+        <label><input type="checkbox" data-key="d1"><span>身份证（必带！预约核验）</span></label>
+        <label><input type="checkbox" data-key="d2"><span>儿童户口本（如有需要）</span></label>
+        <label><input type="checkbox" data-key="d3"><span>充电宝（山区无信号费电）</span></label>
+        <label><input type="checkbox" data-key="d4"><span>离线地图（芦芽山无信号）</span></label>
+        <label><input type="checkbox" data-key="d5"><span>少量现金（应急）</span></label>
+        <label><input type="checkbox" data-key="d6"><span>零食 / 干粮（上山一整天）</span></label>
+      </div>
+
+      <div class="cl-card">
+        <h4><span class="icon">🎒</span>行李建议</h4>
+        <label><input type="checkbox" data-key="b1"><span>1 个大行李箱（搬酒店用）</span></label>
+        <label><input type="checkbox" data-key="b2"><span>1 个小背包（日常背）</span></label>
+        <label><input type="checkbox" data-key="b3"><span>水壶（环保）</span></label>
+        <label><input type="checkbox" data-key="b4"><span>雨衣（雨季必备）</span></label>
+        <label><input type="checkbox" data-key="b5"><span>相机 / 手机充电器</span></label>
+      </div>
+
+      <div class="cl-card">
+        <h4><span class="icon">👶</span>带娃必备</h4>
+        <label><input type="checkbox" data-key="k1"><span>儿童防晒帽</span></label>
+        <label><input type="checkbox" data-key="k2"><span>儿童防滑鞋</span></label>
+        <label><input type="checkbox" data-key="k3"><span>零食 / 安抚玩具</span></label>
+        <label><input type="checkbox" data-key="k4"><span>儿童常用药</span></label>
+        <label><input type="checkbox" data-key="k5"><span>湿巾 / 免洗洗手液</span></label>
+        <label><input type="checkbox" data-key="k6"><span>小毯子（车程长保暖）</span></label>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 美食地图 ============ -->
+<section id="food">
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="deco">— 美 食 地 图 —</div>
+      <h2>一 路 吃 过 山 西</h2>
+      <div class="line"></div>
+    </div>
+    <div style="text-align:center;color:var(--ink-soft);font-size:14px;margin-top:-22px;margin-bottom:32px">山西菜以咸香为主、甜酸为辅 · 北路（大同/五台）重油重色</div>
+
+    <div class="food-grid">
+      <div class="food-card">
+        <div class="city">大同 <span class="pin">🍜 D1-D2 必吃</span></div>
+        <ul>
+          <li><span class="name">大同刀削面</span><span class="note">大同名片，面叶薄而长，浇头浓郁</span></li>
+          <li><span class="name">浑源凉粉</span><span class="note">土豆淀粉做，辣油醋蒜，爽滑开胃</span></li>
+          <li><span class="name">百花烧麦</span><span class="note">大同烧麦顶端捏成百花状，皮薄馅足</span></li>
+          <li><span class="name">大同黄糕</span><span class="note">黍子面蒸制，蘸炖肉汤汁，本地家常</span></li>
+          <li><span class="name">大同羊杂</span><span class="note">羊头、羊血、羊肚一锅烩，冬天暖身</span></li>
+          <li><span class="name">莜面 / 莜面栲栳栳</span><span class="note">高寒莜麦做，形如蜂窝</span></li>
+          <li><span class="name">大同豆腐粉</span><span class="note">豆腐+粉条，本地特色小吃</span></li>
+          <li><span class="name">黄烧饼 / 大头麻叶</span><span class="note">酥脆点心，适合当零食</span></li>
+        </ul>
+      </div>
+
+      <div class="food-card">
+        <div class="city">浑源 <span class="pin">🍖 D3 悬空寺附近</span></div>
+        <ul>
+          <li><span class="name">浑源凉粉（正源）</span><span class="note">到了原产地一定要尝！比大同市里更正宗</span></li>
+          <li><span class="name">恒山野味</span><span class="note">当地农家菜，以山珍为主</span></li>
+          <li><span class="name">浑源黄芪羊肉</span><span class="note">恒山黄芪喂羊，肉质鲜美</span></li>
+        </ul>
+      </div>
+
+      <div class="food-card">
+        <div class="city">忻州古城 <span class="pin">🍡 路过 / 备选</span></div>
+        <ul>
+          <li><span class="name">忻州瓦酥</span><span class="note">金黄金黄的酥点，本地伴手礼</span></li>
+          <li><span class="name">原平锅魁</span><span class="note">夹肉夹菜都行，面食代表</span></li>
+          <li><span class="name">忻州红枣</span><span class="note">山西红枣看忻州</span></li>
+          <li><span class="name">非遗打铁花</span><span class="note">非遗表演（非美食但必看）</span></li>
+        </ul>
+      </div>
+
+      <div class="food-card">
+        <div class="city">宁武 / 芦芽山 <span class="pin">🌲 D3-D5 山野味</span></div>
+        <ul>
+          <li><span class="name">宁武炖羊肉</span><span class="note">山里放养的羊，肉质鲜美无膻</span></li>
+          <li><span class="name">台蘑炖土鸡</span><span class="note">五台山台蘑+本地土鸡，鲜上加鲜</span></li>
+          <li><span class="name">莜面栲栳栳</span><span class="note">宁武莜麦做的蜂窝面食</span></li>
+          <li><span class="name">一窝丝饼</span><span class="note">层层叠叠的酥饼</span></li>
+          <li><span class="name">油炸黄米糕</span><span class="note">黄米面炸制，甜咸两吃</span></li>
+          <li><span class="name">山野菌汤</span><span class="note">应季山菌，鲜到眉毛掉</span></li>
+        </ul>
+      </div>
+
+      <div class="food-card">
+        <div class="city">五台山 <span class="pin">🙏 D6-D7 素净</span></div>
+        <ul>
+          <li><span class="name">台蘑素斋</span><span class="note">五台山台蘑做的素斋，寺院必备</span></li>
+          <li><span class="name">莜面窝窝</span><span class="note">形如蜂窝，蘸蘑菇汤</span></li>
+          <li><span class="name">高粱面鱼鱼</span><span class="note">搓成小鱼状，浇菜吃</span></li>
+          <li><span class="name">五台大烩菜</span><span class="note">土豆、白菜、粉条一锅烩</span></li>
+          <li><span class="name">推窝窝</span><span class="note">莜面推成窝状，蘸蒜泥</span></li>
+        </ul>
+      </div>
+
+      <div class="food-card">
+        <div class="city">太原 <span class="pin">🍛 D8 返程前</span></div>
+        <ul>
+          <li><span class="name">过油肉</span><span class="note">山西第一名菜，肉片滑嫩</span></li>
+          <li><span class="name">刀削面（太原版）</span><span class="note">比大同版浇头略不同</span></li>
+          <li><span class="name">剔尖</span><span class="note">用筷子剔面，两头尖中间粗</span></li>
+          <li><span class="name">猫耳朵</span><span class="note">搓成猫耳状，浇卤吃</span></li>
+          <li><span class="name">山西老陈醋</span><span class="note">带一瓶回家！</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 联系须知 ============ -->
+<section id="notice" style="background:linear-gradient(180deg,var(--paper) 0%,var(--paper-warm) 100%)">
+  <div class="wrap">
+    <div class="sec-title">
+      <div class="deco">— 联 系 与 须 知 —</div>
+      <h2>出 行 锦 囊</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="notice-wrap">
+
+      <div class="notice-card">
+        <h3>📞 关键联系方式</h3>
+        <table class="contact-table">
+          <tr><th>项目</th><th>信息</th></tr>
+          <tr><td>导游</td><td class="tbd">待补充（D3-D6）</td></tr>
+          <tr><td>中巴司机 A</td><td class="tbd">待补充</td></tr>
+          <tr><td>中巴司机 B</td><td class="tbd">待补充</td></tr>
+          <tr><td>组团联络人</td><td class="tbd">待补充（建议指定 1 位）</td></tr>
+        </table>
+        <div class="tip-box">💡 建议出行前建立微信群，统一发布集合时间地点。导游/司机信息确认后填入此表打印。</div>
+      </div>
+
+      <div class="notice-card">
+        <h3>📋 重要须知</h3>
+        <ul>
+          <li><b>身份证必随身带</b>：所有景区实名核验，无身份证进不去</li>
+          <li><b>穿运动鞋/平底鞋</b>：禁新皮鞋、高跟鞋、硬底鞋</li>
+          <li><b>山西气候干燥</b>：多喝水多食水果，建议适量喝老陈醋中和水质</li>
+          <li><b>早晚温差大</b>：山区温差可达 20℃，薄外套随身</li>
+          <li><b>爱护古建文物</b>：不触摸、不攀爬、不乱扔垃圾</li>
+          <li><b>入乡随俗</b>：五台山寺院内禁喧哗、着装得体（不穿吊带短裤）</li>
+          <li><b>自由活动结伴</b>：尤其小孩必须有大人陪同，不走远</li>
+          <li><b>贵重物品随身</b>：勿放车上或遗落酒店</li>
+          <li><b>景区间车程长</b>：备晕车药、小零食</li>
+          <li><b>住宿条件</b>：山西旅游开发较晚，基础设施与发达地区有差距</li>
+        </ul>
+        <div class="tip-box">⚠ 山区无信号（芦芽山），提前下载离线地图。<b>带雨衣别打伞</b>，防雷击。</div>
+      </div>
+
+      <div class="notice-card">
+        <h3>🏨 住宿一览</h3>
+        <table class="contact-table">
+          <tr><th>城市</th><th>酒店</th><th>晚数</th></tr>
+          <tr><td>大同</td><td>花筑如梦民宿（古城墙华严寺店）· 包栋</td><td>2 晚</td></tr>
+          <tr><td>宁武</td><td>云水小镇农家院 · 包栋</td><td>3 晚</td></tr>
+          <tr><td>五台山</td><td>全季酒店（五台山风景区店）</td><td>2 晚</td></tr>
+        </table>
+        <div class="tip-box">🏠 三处住宿是用心比对的结果：大同民宿有地下一整层可让孩子欢闹（KTV/桌游）；宁武民宿临汾河有大院子可烧烤；五台山全季位置绝佳，闹中取静。</div>
+      </div>
+
+      <div class="notice-card">
+        <h3>🚌 出行模式</h3>
+        <ul>
+          <li><b>D1-D2 自由行</b>：无导游无中巴，自由打车（景点只有一个云冈石窟，节省成本）</li>
+          <li><b>D3-D6 跟团</b>：1 位导游 + 2 台丰田中巴随行</li>
+          <li><b>D7-D8 中巴随行</b>：无导游，两台丰田中巴继续服务</li>
+          <li><b>特色活动 1</b>：大同古城沿护城河慢跑</li>
+          <li><b>特色活动 2</b>：芦芽山轻徒步穿越（约 3 小时，请向导带路）</li>
+        </ul>
+        <div class="tip-box">👥 24 人团建议分两车，每车 12 人。中巴上车点、集合时间由导游/联络人前一天群内通知。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer>
+  <div class="wrap">
+    <div class="quote">千 年 中 国 看 西 安 ， 五 千 年 中 国 看 山 西</div>
+    <div class="small">愿这趟旅程，让风景有了温度，让历史有了心跳 · 2026 暑期山西行</div>
+  </div>
+</footer>
+
+<script>
+  // ===== Tab 切换 =====
+  const tabBtns=document.querySelectorAll('.tab-btn');
+  const panels=document.querySelectorAll('.day-panel');
+  tabBtns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const t=btn.dataset.tab;
+      tabBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      panels.forEach(p=>{
+        p.classList.toggle('active',p.dataset.panel===t);
+      });
+    });
+  });
+
+  // ===== 总览卡片跳转 =====
+  document.querySelectorAll('.day-card').forEach(card=>{
+    card.addEventListener('click',e=>{
+      e.preventDefault();
+      const d=card.dataset.day;
+      document.querySelectorAll('.tab-btn').forEach(b=>{
+        b.classList.toggle('active',b.dataset.tab===d);
+      });
+      document.querySelectorAll('.day-panel').forEach(p=>{
+        p.classList.toggle('active',p.dataset.panel===d);
+      });
+      document.getElementById('daily').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // ===== 装备清单：勾选 + 自定义增删（均按设备本机保存） =====
+  (function(){
+    const REMOVED_KEY='cl_removed_v1';
+    function getRemoved(){ try{return JSON.parse(localStorage.getItem(REMOVED_KEY)||'[]');}catch(e){return [];} }
+    function setRemoved(a){ localStorage.setItem(REMOVED_KEY,JSON.stringify(a)); }
+    function getCustom(p){ try{return JSON.parse(localStorage.getItem('cl_custom_'+p)||'[]');}catch(e){return [];} }
+    function setCustom(p,a){ localStorage.setItem('cl_custom_'+p,JSON.stringify(a)); }
+
+    function wireCheckbox(cb){
+      const key='cl_'+cb.dataset.key;
+      if(localStorage.getItem(key)==='1'){ cb.checked=true; cb.parentElement.classList.add('done'); }
+      cb.addEventListener('change',()=>{
+        localStorage.setItem(key,cb.checked?'1':'0');
+        cb.parentElement.classList.toggle('done',cb.checked);
+      });
+    }
+    function attachDelete(label,cb,prefix,isCustom){
+      const del=document.createElement('button');
+      del.type='button'; del.className='cl-del'; del.title='删除这一项'; del.textContent='×';
+      del.addEventListener('click',()=>{
+        const k=cb.dataset.key;
+        localStorage.removeItem('cl_'+k);
+        if(isCustom){ setCustom(prefix,getCustom(prefix).filter(it=>it.key!==k)); }
+        else{ const r=getRemoved(); if(r.indexOf(k)<0){ r.push(k); setRemoved(r); } }
+        label.remove();
+      });
+      label.appendChild(del);
+    }
+    function makeLabel(prefix,text,key,checked,isCustom){
+      const label=document.createElement('label');
+      if(isCustom) label.className='cl-custom';
+      const cb=document.createElement('input'); cb.type='checkbox'; cb.dataset.key=key;
+      const span=document.createElement('span'); span.textContent=text;
+      label.appendChild(cb); label.appendChild(span);
+      if(checked){ cb.checked=true; label.classList.add('done'); }
+      wireCheckbox(cb);
+      attachDelete(label,cb,prefix,isCustom);
+      return label;
+    }
+
+    const removed=getRemoved();
+    document.querySelectorAll('.cl-card').forEach(card=>{
+      const presetInputs=Array.from(card.querySelectorAll('label input[type=checkbox]'));
+      const prefix=(presetInputs[0]?presetInputs[0].dataset.key:'x').replace(/\d+$/,'');
+      // 处理内置项：被删过的移除，其余接管勾选与删除
+      presetInputs.forEach(cb=>{
+        const label=cb.closest('label');
+        if(removed.indexOf(cb.dataset.key)>=0){ label.remove(); return; }
+        wireCheckbox(cb);
+        attachDelete(label,cb,prefix,false);
+      });
+      // 底部添加行
+      const addRow=document.createElement('div'); addRow.className='cl-add';
+      const inp=document.createElement('input'); inp.type='text'; inp.placeholder='添加物品，回车或点 ＋';
+      const btn=document.createElement('button'); btn.type='button'; btn.textContent='＋'; btn.title='添加物品';
+      addRow.appendChild(inp); addRow.appendChild(btn);
+      card.appendChild(addRow);
+      // 渲染已保存的自定义项（放在添加行之前）
+      getCustom(prefix).forEach(it=>{
+        const checked=localStorage.getItem('cl_'+it.key)==='1';
+        card.insertBefore(makeLabel(prefix,it.text,it.key,checked,true),addRow);
+      });
+      function doAdd(){
+        const t=inp.value.trim(); if(!t) return;
+        const key=prefix+'x'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
+        const list=getCustom(prefix); list.push({key:key,text:t}); setCustom(prefix,list);
+        card.insertBefore(makeLabel(prefix,t,key,false,true),addRow);
+        inp.value=''; inp.focus();
+      }
+      btn.addEventListener('click',doAdd);
+      inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); doAdd(); } });
+    });
+  })();
+
+  // ===== 平滑滚动 =====
+  document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t) t.scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // ===== 历史文化小机器人「文文」=====
+  // 离线知识库：每条含 kw(关键词) / a(答案HTML) / next(建议追问)
+  const BOT_KB=[
+    // ---------- 云冈石窟 ----------
+    {kw:['云冈是谁','谁造','谁开凿','谁建的','谁下令','昙曜','文成帝','谁修的'],
+      a:'云冈石窟是<b>北魏文成帝</b>下令、高僧<b>昙曜</b>主持开凿的。😊 那时候大同叫「平城」，是北魏的首都。皇帝想让大家觉得「皇帝就是活着的佛」，所以最早那几尊大佛的脸，其实是照着北魏五位皇帝的样子雕的哦！',
+      next:['昙曜五窟是什么？','云冈石窟有多少佛像？','云冈石窟为什么这么重要？']},
+    {kw:['云冈','石窟','重要','地位','四大石窟','为什么有名'],
+      a:'云冈石窟是中国佛教艺术的<b>第一个高峰</b>！北魏皇室花了整整 <b>64 年</b>才建成。它记录了佛像一路「变中国脸」的过程——早期还带着<b>印度、希腊</b>的样子，后来就完全是中原人的面孔了。它和<b>敦煌莫高窟、洛阳龙门石窟、天水麦积山</b>合称「中国四大石窟」。',
+      next:['云冈石窟是谁造的？','昙曜五窟是什么？','小朋友在云冈能找什么好玩的？']},
+    {kw:['昙曜五窟','五窟','16窟','20窟','第20窟','露天大佛','大佛多高'],
+      a:'「昙曜五窟」是云冈<b>最早的 5 个洞窟</b>（第 16–20 窟），由昙曜法师主持开凿，每个窟里一尊大佛，代表北魏的五位皇帝。其中<b>第 20 窟的露天大佛</b>最有名，高 <b>13.7 米</b>！它本来也有屋顶，后来前面的墙塌了，大佛露在外面，反而成了云冈最震撼的招牌画面。',
+      next:['云冈石窟是谁造的？','小朋友在云冈能找什么好玩的？']},
+    {kw:['多少窟','多少个洞','多少佛','几个洞窟','规模','多少造像'],
+      a:'云冈现存主要洞窟 <b>45 个</b>，大大小小的窟龛 <b>252 个</b>，石雕造像有 <b>51000 多尊</b>！😲 最大的十几米高，最小的只有 2 厘米，像小拇指那么点。',
+      next:['昙曜五窟是什么？','看石窟有推荐顺序吗？']},
+    {kw:['顺序','怎么看','先看','参观顺序','路线'],
+      a:'建议<b>从东往西</b>看：第 1–3 窟 → 第 5–6 窟（最华丽，第 6 窟有完整的佛陀故事）→ 第 9–13 窟（五华洞，颜色最丰富）→ 第 16–20 窟（昙曜五窟）。⚠️ 第 5、16、18 窟有时会因维护关闭，以现场为准哦。',
+      next:['昙曜五窟是什么？','小朋友在云冈能找什么好玩的？']},
+    {kw:['小朋友','好玩','有趣','细节','孩子','找什么'],
+      a:'给小朋友的<b>寻宝清单</b> 🔍：① 第 3 窟大佛下巴有个小洞，传说被雷劈过；② 第 6 窟有「接生婆」浮雕，讲佛陀出生的故事；③ 第 12 窟是「音乐窟」，里面的飞天在吹箫、弹琵琶，就像一支 1500 年前的古代乐队！',
+      next:['云冈石窟是谁造的？','昙曜五窟是什么？']},
+
+    // ---------- 悬空寺 ----------
+    {kw:['悬空寺为什么','不会掉','不倒','怎么建','为什么不塌','掉下来','悬在','1500年','建在崖'],
+      a:'秘密不在下面那些细木柱哦！😉 很多木柱其实是后来加的，甚至<b>不承重</b>。真正撑住寺庙的，是<b>插进崖壁里的横木梁</b>——工匠在石壁上凿深洞，把用桐油泡过的硬木梁插进去好几米深，寺庙的重量是靠这些横梁「<b>挂</b>」在崖上的。所以是「悬（挂）」不是「撑」！这就是它 1500 年不倒的原因。',
+      next:['悬空寺的三教合一是什么？','李白的「壮观」为什么多一点？','小朋友能上悬空寺吗？']},
+    {kw:['三教','三教合一','老子','孔子','释迦','儒','佛道'],
+      a:'悬空寺里同时供着<b>佛教的释迦牟尼、道教的老子、儒家的孔子</b>！🙏 中国大多数寺庙只信一个教，把三家放在一起非常少见。这是北魏时期民族大融合、思想很开放的证明，也是古人「和而不同」的智慧。',
+      next:['悬空寺为什么不会掉下来？','李白的「壮观」为什么多一点？']},
+    {kw:['李白','壮观','多一点','多了一点','题字','石刻'],
+      a:'悬空寺下面的岩石上有李白写的「壮观」两个字，但「壮」字<b>多了一点</b>！传说李白看完觉得太震撼了，觉得普通的「壮观」不够劲，就多加了一点，意思是「比壮观<b>还多那么一点点</b>」。😄 后人都把这当成大诗人的浪漫。',
+      next:['悬空寺为什么不会掉下来？','悬空寺的三教合一是什么？']},
+    {kw:['能上','小朋友能上','谁不能','不适合','登临','爬上去','危险'],
+      a:'景区提示：<b>70 岁以上、体重 100 公斤以上、有心脏/呼吸疾病、恐高、头晕</b>的人不建议登。小朋友<b>可以上</b>，但<b>一定要家长全程牵着手</b>——栈道很窄，脚下就是上百米的峡谷。如果害怕，也可以在山下广场远远地看和拍照，一样很壮观！',
+      next:['悬空寺为什么登临票难抢？','悬空寺为什么不会掉下来？']},
+    {kw:['难抢','抢票','票','2475','为什么少'],
+      a:'因为悬空寺是<b>纯木头的悬挑结构</b>，能站的人有限，栈道很多地方只能一个人通过。2026 年 4 月起，每天登临票只放 <b>2475 张</b>，而且逐年减少。「不上栈道等于白来」，所以旺季一票难求，要提前定好闹钟去抢！',
+      next:['小朋友能上悬空寺吗？','悬空寺为什么不会掉下来？']},
+
+    // ---------- 雁门关 ----------
+    {kw:['中华第一关','第一关','雁门关为什么','为什么重要','为什么有名'],
+      a:'雁门关是中国历史上<b>打仗最多、最重要</b>的关口之一。它卡在大同盆地和忻州盆地中间的咽喉位置，是中原抵挡北方骑兵的<b>第一道防线</b>。从战国一直到抗日战争，这里有记载的战事<b>超过 150 次</b>，所以被称为「中华第一关」！',
+      next:['为什么叫「雁门」？','杨家将和雁门关什么关系？','雁门关发生过哪些大事？']},
+    {kw:['雁门','为什么叫雁','大雁','名字','由来'],
+      a:'因为这里两座大山对着，中间的形状像一扇「门」🚪，而每年春秋，<b>大雁南飞北归都要从这里飞过</b>，所以叫「雁门」。它是少有的、名字直接来自大自然现象的名关，是不是很有诗意？',
+      next:['雁门关为什么叫中华第一关？','杨家将和雁门关什么关系？']},
+    {kw:['杨家将','杨业','杨老令公','忠义'],
+      a:'北宋名将<b>杨业（杨老令公）</b>曾经镇守雁门关，多次打退辽国军队！最后一次因为寡不敌众被俘，绝食三天为国捐躯。后来杨家将的故事被编成戏曲代代相传，雁门关也成了<b>「忠义」的象征</b>，附近还有「杨家将祠」。',
+      next:['雁门关发生过哪些大事？','雁门关为什么叫中华第一关？']},
+    {kw:['发生','大事','历史','战争','打过','李牧','白登'],
+      a:'雁门关的大事可多啦 ⚔️：① 战国时<b>李牧</b>在这里大破匈奴 10 万骑兵；② 汉高祖刘邦在附近被匈奴围了 7 天（白登之围）；③ 唐代郭子仪在这里驻守；④ 北宋杨家将抗辽；⑤ 1937 年八路军在这打了「雁门关伏击战」。',
+      next:['杨家将和雁门关什么关系？','为什么叫「雁门」？']},
+
+    // ---------- 芦芽山 / 万年冰洞 ----------
+    {kw:['冰洞','夏天不化','不融化','为什么不化','冰洞怎么','形成','万年冰洞'],
+      a:'万年冰洞形成于<b>300 万年前的冰川期</b>！它夏天不化的秘密是：洞口在山的<b>阴面</b>，冬天冷空气会沉到洞底存起来，夏天外面的热空气又进不去，就像一个<b>天然大冰箱</b>❄️。洞里常年零下 5℃，是中国目前发现的<b>最大冰洞</b>。进去记得穿厚外套哦！',
+      next:['冰火两重天是什么奇观？','马仑草原为什么叫山西阿勒泰？']},
+    {kw:['冰火','两重天','地火','奇观','一冰一火'],
+      a:'太神奇了！🔥❄️ 在离冰洞<b>不到 200 米</b>的地方，有一处<b>燃烧了上千年、一直没熄灭的「地火」</b>（是地下煤层自己烧起来的）。一边是万年不化的冰，一边是千年不灭的火，本该相克却奇妙地共存在同一座山上，被称为「世界奇观、中华一绝」！',
+      next:['万年冰洞夏天为什么不化？','马仑草原为什么叫山西阿勒泰？']},
+    {kw:['马仑','草原','阿勒泰','高山草甸'],
+      a:'马仑草原海拔 <b>2720 米</b>，是<b>华北最大的亚高山草甸</b>。夏天绿草、野花、牛羊、云海样样都有，风景像新疆阿勒泰，所以叫「山西阿勒泰」🐑。草原上还有<b>北齐长城遗址和舍利塔</b>，是很难得的「草原 + 古长城」组合。（这里紫外线强，记得戴帽子涂防晒！）',
+      next:['万年冰洞夏天为什么不化？','悬空村的人为什么住在半山腰？']},
+    {kw:['悬空村','半山腰','空楼','为什么住'],
+      a:'悬空村藏在八十多万亩原始森林里，<b>不上不下地建在半山腰上</b>，从谷底往上看，就像悬在空中的小楼🏚️。房子用木柱撑着，空中的木栈道就是村里的街道。传说先民为了躲避战乱搬到这里——半山腰既隐蔽、又易守难攻，还能就地取木材盖房。',
+      next:['马仑草原为什么叫山西阿勒泰？','山里徒步要注意什么？']},
+    {kw:['徒步','注意','装备','爬山','危险吗','信号'],
+      a:'山里徒步小提醒 🥾：① 芦芽山<b>没手机信号</b>，要提前下载离线地图；② 温差能到 20℃，带冲锋衣/抓绒；③ 7-8 月是雨季，<b>带雨衣别打伞（防雷击）</b>；④ 一定穿<b>防滑徒步鞋</b>；⑤ 山上没有小卖部，自己带够干粮和水。',
+      next:['悬空村的人为什么住在半山腰？','万年冰洞夏天为什么不化？']},
+
+    // ---------- 五台山 ----------
+    {kw:['五爷庙','为什么灵','有求必应','许愿','万佛阁'],
+      a:'五爷庙（万佛阁）供奉的是<b>五龙王</b>，传说他是文殊菩萨的化身。民间都说五爷「<b>有求必应</b>」，是五台山许愿最灵的地方，每天清晨排队祈福的人特别多🙏。当地还有个讲究：<b>许的愿实现后，要再回来还愿</b>哦。',
+      next:['五台山为什么叫清凉圣境？','大朝台和小朝台有什么区别？']},
+    {kw:['清凉','为什么凉','避暑','清凉圣境','凉快','多高','华北屋脊'],
+      a:'五台山由五座台顶组成，<b>北台海拔 3061 米，是华北最高峰</b>（华北屋脊）。盛夏平均只有 17–24℃，比山下低 10℃ 以上，是<b>天然大空调</b>🍃。佛教里又说文殊菩萨的智慧能让人「清凉」下烦恼，所以「清凉」既讲天气，也讲佛理。',
+      next:['五爷庙为什么那么灵？','大朝台和小朝台有什么区别？']},
+    {kw:['大朝台','小朝台','黛螺顶','1080','朝台','区别'],
+      a:'<b>大朝台</b>是把东、西、南、北、中五个台顶都拜一遍，每个台顶都有一尊文殊菩萨，要花一整天、很费体力。<b>小朝台</b>是登<b>黛螺顶</b>，在一个地方就能拜齐「五方文殊」，等于大朝台的「简化版」，要爬 <b>1080 级台阶</b>，也可以坐索道。我们这次的行程属于小朝台级别哦。',
+      next:['五台山为什么叫清凉圣境？','大白塔为什么那么高？']},
+    {kw:['大白塔','白塔','75','阿尼哥','塔院寺','多高'],
+      a:'塔院寺的大白塔高 <b>75.3 米</b>，是五台山的地标！塔顶挂了 <b>252 个铜铃</b>，风一吹就叮叮当当响🔔。它是元代由<b>尼泊尔工匠阿尼哥</b>设计的，里面供奉着释迦牟尼的舍利，是中国现存最大的覆钵式塔之一。顺时针绕塔一圈祈福是传统习俗。',
+      next:['大朝台和小朝台有什么区别？','五台山为什么是世界遗产？']},
+    {kw:['世界遗产','为什么是遗产','文殊','四大名山','佛教名山'],
+      a:'五台山在 <b>2009 年</b>被列入<b>世界文化景观遗产</b>（意思是「自然和人文融为一体」）。它是中国<b>佛教四大名山之首</b>、世界五大佛教圣地之一，也是<b>文殊菩萨的道场</b>。从东汉起这里就是佛教圣地，现在还有 86 处宗教活动场所。',
+      next:['五台山为什么叫清凉圣境？','五爷庙为什么那么灵？']},
+
+    // ---------- 大同古城 ----------
+    {kw:['大同城墙','比西安','城墙高','14米','徐达','比西安高','城墙比'],
+      a:'是真的！😲 大同古城墙高 <b>14 米</b>，比西安古城墙还高 <b>2 米</b>；最宽的地方有 16.6 米。现在的城墙主体是明代洪武五年（1372 年）由大将军<b>徐达</b>督建加固的，被称为「北方锁钥」，非常雄伟。',
+      next:['华严寺的「东方维纳斯」是谁？','大同九龙壁有什么特别？','大同为什么又是煤都又是古都？']},
+    {kw:['东方维纳斯','华严寺','合掌露齿','菩萨','维纳斯'],
+      a:'「东方维纳斯」是华严寺里的<b>合掌露齿菩萨</b>💃。这尊辽代的泥塑菩萨，面带微笑、露着牙齿、双手合十，身姿婀娜，被艺术史学家称为「东方维纳斯」。辽代佛像难得地带着这种世俗的、有人情味的美，是中国雕塑史上的国宝。',
+      next:['大同城墙比西安还高吗？','大同九龙壁有什么特别？']},
+    {kw:['九龙壁','龙壁','几座','照壁'],
+      a:'全国有<b>三座</b>九龙壁：北京故宫一座、北海公园一座，还有<b>大同一座</b>。大同这座是<b>最早、最大</b>的！🐉 它建于明代洪武年间，是朱元璋第十三子代王朱桂王府前的照壁，长 45.5 米，比北京那两座还早了 350 年。',
+      next:['华严寺的「东方维纳斯」是谁？','大同城墙比西安还高吗？']},
+    {kw:['煤都','古都','平城','大同历史','九大古都','为什么叫'],
+      a:'大同地下有大量煤炭，是中国最重要的动力煤基地之一，所以叫「<b>煤都</b>」；同时它建城超过 <b>2000 年</b>，当过<b>北魏京都、辽金陪都、明清重镇</b>，是中国<b>九大古都</b>之一。「地下黑金，地上古韵」就是大同的两面。',
+      next:['大同城墙比西安还高吗？','大同九龙壁有什么特别？']},
+
+    // ---------- 通用 / 闲聊 ----------
+    {kw:['你是谁','你叫什么','文文','自我介绍','你好','你会','能干嘛','帮助'],
+      a:'我是<b>文文</b>，你的山西历史小导游！🤖 这趟旅行会看到好多有 1500 年历史的宝贝。关于<b>云冈石窟、悬空寺、雁门关、芦芽山万年冰洞、五台山、大同古城</b>的任何历史文化问题，都可以问我～ 不知道问啥？点点下面的问题气泡就行！',
+      next:['云冈石窟是谁造的？','悬空寺为什么不会掉下来？','五台山为什么叫清凉圣境？']},
+    {kw:['山西','五千年','为什么去山西','山西有什么'],
+      a:'有句话叫「<b>千年中国看西安，五千年中国看山西</b>」😊。山西的地上文物全国第一，从北魏的云冈石窟、悬在崖上 1500 年的悬空寺，到打了上百次仗的雁门关、佛教圣地五台山……处处都是活着的历史。慢慢逛，会越看越有意思！',
+      next:['云冈石窟为什么这么重要？','雁门关为什么叫中华第一关？','五台山为什么是世界遗产？']},
+    {kw:['谢谢','感谢','厉害','棒'],
+      a:'不客气～😄 能陪你一起了解山西我很开心！还想知道别的吗？点下面的气泡，或者直接把问题打给我就行。',
+      next:['云冈石窟是谁造的？','悬空寺为什么不会掉下来？','大同城墙比西安还高吗？']}
+  ];
+
+  const DEFAULT_CHIPS=['云冈石窟是谁造的？','悬空寺为什么不会掉下来？','雁门关为什么叫中华第一关？','万年冰洞夏天为什么不化？','五爷庙为什么那么灵？','大同城墙比西安还高吗？'];
+
+  const botBody=document.getElementById('botBody');
+  const botInput=document.getElementById('botInput');
+  const botSend=document.getElementById('botSend');
+  const botChips=document.getElementById('botChips');
+
+  function botScroll(){ botBody.scrollTop=botBody.scrollHeight; }
+  function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  // 把模型返回的轻量 markdown 转成安全 HTML
+  function fmt(t){
+    let s=esc(t);
+    s=s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+    s=s.replace(/\n/g,'<br>');
+    return s;
+  }
+
+  function addMsg(html,who){
+    const m=document.createElement('div');
+    m.className='msg '+who;
+    m.innerHTML='<div class="mini-avatar">'+(who==='bot'?'🤖':'🧒')+'</div><div class="bubble">'+html+'</div>';
+    botBody.appendChild(m);
+    botScroll();
+    return m;
+  }
+
+  function showTyping(){
+    const t=document.createElement('div');
+    t.className='msg bot bot-typing';
+    t.innerHTML='<div class="mini-avatar">🤖</div><div class="bubble"><span></span><span></span><span></span></div>';
+    botBody.appendChild(t);
+    botScroll();
+    return t;
+  }
+
+  function normalize(s){ return (s||'').toLowerCase().replace(/[\s，。？！、,.?!~；;：:「」“”"'（）()]/g,''); }
+
+  function findAnswer(q){
+    const nq=normalize(q);
+    let best=null,bestScore=0;
+    BOT_KB.forEach(item=>{
+      let score=0;
+      item.kw.forEach(k=>{ if(nq.indexOf(normalize(k))>-1) score+=normalize(k).length; });
+      if(score>bestScore){ bestScore=score; best=item; }
+    });
+    if(best && bestScore>0) return best;
+    return null;
+  }
+
+  function setChips(list,label){
+    botChips.innerHTML='';
+    const lab=document.createElement('div');
+    lab.className='chip-label';
+    lab.textContent=label||'💡 试试这些问题（点一下就问）：';
+    botChips.appendChild(lab);
+    list.forEach(txt=>{
+      const b=document.createElement('button');
+      b.className='chip';
+      b.textContent=txt;
+      botChips.appendChild(b);
+    });
+  }
+
+  // ---- 离线问答（未配置 API 时使用） ----
+  function respond(q){
+    const found=findAnswer(q);
+    const typing=showTyping();
+    const delay=500+Math.random()*400;
+    setTimeout(()=>{
+      typing.remove();
+      if(found){
+        addMsg(found.a,'bot');
+        setChips(found.next && found.next.length?found.next:DEFAULT_CHIPS,'💡 你可能还想问：');
+      }else{
+        addMsg('这个问题文文还没学会呢～🤔 想让我回答得更聪明、还能记住我们聊过的内容？点右上角的 <b>⚙</b> 开启「AI 记忆模式」就行。<br>目前我最拿手的是：<b>云冈石窟、悬空寺、雁门关、芦芽山万年冰洞、五台山、大同古城</b>。','bot');
+        setChips(DEFAULT_CHIPS,'💡 换个问题试试：');
+      }
+    },delay);
+  }
+
+  // ================= AI 记忆模式（Key 在服务端 /api/chat，网页里没有密钥） =================
+  // 部署到 Vercel 后走云端；本地双击打开时会失败并自动降级离线问答
+  const USE_CLOUD_AI=true;
+
+  // 会话记忆：存本机，刷新后仍在；每人设备各一份
+  let history=[];
+  try{ history=JSON.parse(localStorage.getItem('bot_history')||'[]'); }catch(e){ history=[]; }
+  function saveHistory(){ try{ localStorage.setItem('bot_history',JSON.stringify(history.slice(-40))); }catch(e){} }
+
+  async function askAI(q){
+    history.push({role:'user',content:q});
+    saveHistory();
+    const typing=showTyping();
+    try{
+      const res=await fetch('/api/chat',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ messages: history.slice(-20) })
+      });
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok){ throw new Error((data&&data.error)||('HTTP '+res.status)); }
+      const ans=(data.answer||'').trim();
+      typing.remove();
+      if(!ans) throw new Error('返回为空');
+      history.push({role:'assistant',content:ans});
+      saveHistory();
+      addMsg(fmt(ans),'bot');
+      setChips(DEFAULT_CHIPS,'💡 接着聊聊：');
+    }catch(err){
+      typing.remove();
+      history.pop();
+      saveHistory();
+      const found=findAnswer(q);
+      const base=found?found.a:'文文先用离线知识答一下～不过这题没匹配到合适内容。';
+      addMsg(base+'<br><br><span style="color:var(--vermilion);font-size:12.5px">⚠ 云端 AI 暂时连不上（'+esc(String(err.message||err))+'），已改用离线问答。部署到网上并配置好密钥后即可恢复。</span>','bot');
+      setChips(DEFAULT_CHIPS,'💡 试试这些问题：');
+    }
+  }
+
+  function sendBot(text){
+    const q=(text!==undefined?text:botInput.value).trim();
+    if(!q) return;
+    addMsg(esc(q),'user');
+    botInput.value='';
+    if(USE_CLOUD_AI) askAI(q); else respond(q);
+  }
+
+  // 载入本机保存的对话记忆（初始问候语之后）
+  history.forEach(m=>{ addMsg(m.role==='user'?esc(m.content):fmt(m.content), m.role==='user'?'user':'bot'); });
+
+  botSend.addEventListener('click',()=>sendBot());
+  botInput.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); sendBot(); } });
+  botChips.addEventListener('click',e=>{
+    const chip=e.target.closest('.chip');
+    if(chip) sendBot(chip.textContent);
+  });
+
+  // ---- 模式徽标 ----
+  (function updateBadge(){
+    const b=document.getElementById('botModeBadge');
+    b.textContent='AI 记忆模式';
+    b.style.background='rgba(143,240,176,.28)';
+  })();
+
+  // ---- 设置面板（仅清空记忆） ----
+  const setBtn=document.getElementById('botSettingsBtn');
+  const setPanel=document.getElementById('botSettings');
+  setBtn.addEventListener('click',()=>setPanel.classList.toggle('open'));
+  document.getElementById('setClearChat').addEventListener('click',()=>{
+    history=[]; saveHistory();
+    botBody.querySelectorAll('.msg').forEach((m,i)=>{ if(i>0) m.remove(); });
+    document.getElementById('setStatus').textContent='🧹 对话记忆已清空';
+  });
+
+  // ---- 语音输入（浏览器内置，免费；需 Chrome/Edge + 麦克风） ----
+  const micBtn=document.getElementById('botMic');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){
+    const recog=new SR();
+    recog.lang='zh-CN'; recog.interimResults=false; recog.maxAlternatives=1;
+    let recording=false;
+    recog.onresult=e=>{ botInput.value=e.results[0][0].transcript; };
+    recog.onend=()=>{ recording=false; micBtn.classList.remove('recording'); botInput.placeholder='打字，或点左边🎤说给文文听…'; if(botInput.value.trim()) sendBot(); };
+    recog.onerror=()=>{ recording=false; micBtn.classList.remove('recording'); botInput.placeholder='打字，或点左边🎤说给文文听…'; };
+    micBtn.addEventListener('click',()=>{
+      if(recording){ recog.stop(); return; }
+      try{ recording=true; micBtn.classList.add('recording'); botInput.value=''; botInput.placeholder='🎙 正在听…说完会自动发送'; recog.start(); }
+      catch(e){ recording=false; micBtn.classList.remove('recording'); }
+    });
+  }else{
+    micBtn.addEventListener('click',()=>{ alert('当前浏览器不支持语音输入 😅\n请用电脑版 Chrome 或 Edge 打开本页面，并允许麦克风权限。'); });
+  }
+
+  // ================= 景点问答：选一个景点进入 =================
+  (function(){
+    const qaTabs=document.querySelectorAll('#qaTabs .qa-tab');
+    const qaBlocks=document.querySelectorAll('#qaStack .qa-block');
+    if(qaTabs.length && qaBlocks.length){
+      qaBlocks.forEach((b,i)=>b.classList.toggle('active',i===0));
+      qaTabs.forEach(t=>{
+        t.addEventListener('click',()=>{
+          const i=+t.dataset.qa;
+          qaTabs.forEach(x=>x.classList.remove('active'));
+          t.classList.add('active');
+          qaBlocks.forEach((b,bi)=>b.classList.toggle('active',bi===i));
+          document.querySelector('#qaStack .qa-block.active')
+            .scrollIntoView({behavior:'smooth',block:'nearest'});
+        });
+      });
+    }
+  })();
+
+  // 打印时展开全部景点问答
+  window.addEventListener('beforeprint',()=>{ document.querySelectorAll('#qaStack .qa-block').forEach(b=>b.classList.add('active')); });
+
+  // ================= B 站视频点击播放 =================
+  function playVid(cover,bvid){
+    const frame=cover.parentElement;
+    const f=document.createElement('iframe');
+    f.src='//player.bilibili.com/player.html?bvid='+bvid+'&page=1&autoplay=1&high_quality=1&danmaku=0';
+    f.setAttribute('scrolling','no');
+    f.setAttribute('frameborder','no');
+    f.setAttribute('allowfullscreen','true');
+    f.setAttribute('allow','fullscreen; encrypted-media; picture-in-picture');
+    frame.appendChild(f);
+    cover.remove();
+  }
+  window.playVid=playVid;
+</script>
+
+</body>
+</html>
